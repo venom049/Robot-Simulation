@@ -1,0 +1,205 @@
+Robotics, Vision & Control: (c) Peter Corke 1992-2011 http://www.petercorke.com
+- Robotics Toolbox for Matlab (release 9.10)
+ - pHRIWARE (release 1.1): pHRIWARE is Copyrighted by Bryan Moutrie (2013-2026) (c)
+
+Run rtbdemo to explore the toolbox
+- Machine Vision Toolbox for Matlab (release 3.4)
+正在运行 test_toolbox_layouts
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 22 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.planTask/cp (第 69 行)
+位置: pallet.planTask (第 18 行)
+位置: test_toolbox_layouts>testEightAndTwelveBoxLayouts (第 10 行)]
+.
+已完成 test_toolbox_layouts
+__________
+
+                            Name                             Passed    Failed    Incomplete    Duration      Details   
+    _____________________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_toolbox_layouts/testEightAndTwelveBoxLayouts'}    true      false       false        268.63     {1×1 struct}
+

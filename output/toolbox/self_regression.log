@@ -1,0 +1,60 @@
+PALLET_TEST_ENV: default MATLAB path; no third-party startup.
+正在运行 test_abb_rack
+.......
+已完成 test_abb_rack
+__________
+
+正在运行 test_core
+.........
+已完成 test_core
+__________
+
+正在运行 test_export
+.
+已完成 test_export
+__________
+
+正在运行 test_gui
+......
+已完成 test_gui
+__________
+
+正在运行 test_task
+.......
+已完成 test_task
+__________
+
+                              Name                              Passed    Failed    Incomplete    Duration       Details   
+    ________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_abb_rack/testShelfHasThreeRealLevels'           }    true      false       false         0.42463    {1×1 struct}
+    {'test_abb_rack/testOriginalMeshAssets'                }    true      false       false        0.036514    {1×1 struct}
+    {'test_abb_rack/testRelocatedSimulationUsesLocalMeshes'}    true      false       false         0.16457    {1×1 struct}
+    {'test_abb_rack/testAgainstOriginalXacroFrames'        }    true      false       false          0.1193    {1×1 struct}
+    {'test_abb_rack/testUpperShelfIsAnObstacle'            }    true      false       false        0.063342    {1×1 struct}
+    {'test_abb_rack/testExtractBeforeChangingShelfHeight'  }    true      false       false          6.5637    {1×1 struct}
+    {'test_abb_rack/testSuctionDiskAtMinimumBoxHeight'     }    true      false       false          7.2161    {1×1 struct}
+    {'test_core/testRandomExactWristSingularities'         }    true      false       false         0.31025    {1×1 struct}
+    {'test_core/testKnownZeroPose'                         }    true      false       false        0.045171    {1×1 struct}
+    {'test_core/testCanonicalRPYAtPitchSingularity'        }    true      false       false        0.028692    {1×1 struct}
+    {'test_core/testAnalyticInverseRoundTrip'              }    true      false       false        0.074317    {1×1 struct}
+    {'test_core/testWristSingularities'                    }    true      false       false       0.0042682    {1×1 struct}
+    {'test_core/testUnreachableAndInvalidInput'            }    true      false       false          0.1504    {1×1 struct}
+    {'test_core/testJacobianAgainstPoseDifference'         }    true      false       false        0.018804    {1×1 struct}
+    {'test_core/testTimeLaws'                              }    true      false       false        0.056229    {1×1 struct}
+    {'test_core/testJointTrajectoryEndpoints'              }    true      false       false        0.034376    {1×1 struct}
+    {'test_export/testActualExport'                        }    true      false       false          23.402    {1×1 struct}
+    {'test_gui/testManualControlInvalidatesPlan'           }    true      false       false          2.7518    {1×1 struct}
+    {'test_gui/testPlanPlaybackResetAndClose'              }    true      false       false          13.916    {1×1 struct}
+    {'test_gui/testInvalidInputDoesNotLeaveStalePlan'      }    true      false       false          10.931    {1×1 struct}
+    {'test_gui/testManualReachRemainsVisible'              }    true      false       false         0.99085    {1×1 struct}
+    {'test_gui/testConfigInvalidatesComparison'            }    true      false       false          10.473    {1×1 struct}
+    {'test_gui/testCloseDuringPlanning'                    }    true      false       false          1.5123    {1×1 struct}
+    {'test_task/testRoundedCornerGeometry'                 }    true      false       false        0.019621    {1×1 struct}
+    {'test_task/testInvalidScene'                          }    true      false       false        0.046348    {1×1 struct}
+    {'test_task/testSixBoxTask'                            }    true      false       false          6.9262    {1×1 struct}
+    {'test_task/testPayloadCollisionDetected'              }    true      false       false         0.01679    {1×1 struct}
+    {'test_task/testAlternativeLayouts'                    }    true      false       false          27.216    {1×1 struct}
+    {'test_task/testTCPPenetration'                        }    true      false       false        0.015448    {1×1 struct}
+    {'test_task/testSmallArcAcceleration'                  }    true      false       false          5.6379    {1×1 struct}
+

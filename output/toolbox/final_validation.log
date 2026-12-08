@@ -1,0 +1,252 @@
+Robotics, Vision & Control: (c) Peter Corke 1992-2011 http://www.petercorke.com
+- Robotics Toolbox for Matlab (release 9.10)
+ - pHRIWARE (release 1.1): pHRIWARE is Copyrighted by Bryan Moutrie (2013-2026) (c)
+
+Run rtbdemo to explore the toolbox
+- Machine Vision Toolbox for Matlab (release 3.4)
+正在运行 test_toolbox
+.[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: test_toolbox>testForwardJacobianAndInverse (第 31 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: test_toolbox>testForwardJacobianAndInverse (第 31 行)]
+....
+已完成 test_toolbox
+__________
+
+正在运行 test_toolbox_task
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: test_toolbox_task>testFullTaskAndCrossCheck (第 14 行)]
+.[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: test_toolbox_task>testGuiSwitchAndFailureRecovery (第 27 行)]
+.
+已完成 test_toolbox_task
+__________
+
+正在运行 test_toolbox_ui_edges
+...
+已完成 test_toolbox_ui_edges
+__________
+
+                             Name                              Passed    Failed    Incomplete    Duration      Details   
+    _______________________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_toolbox/testDHAgainstOriginalXacro'            }    true      false       false        0.81302    {1×1 struct}
+    {'test_toolbox/testForwardJacobianAndInverse'         }    true      false       false        0.72323    {1×1 struct}
+    {'test_toolbox/testToolboxQuintic'                    }    true      false       false        0.26278    {1×1 struct}
+    {'test_toolbox/testInvalidAndUnreachable'             }    true      false       false        0.19017    {1×1 struct}
+    {'test_toolbox/testWorkspaceMatches'                  }    true      false       false       0.076133    {1×1 struct}
+    {'test_toolbox_task/testFullTaskAndCrossCheck'        }    true      false       false         82.567    {1×1 struct}
+    {'test_toolbox_task/testGuiSwitchAndFailureRecovery'  }    true      false       false         80.807    {1×1 struct}
+    {'test_toolbox_ui_edges/testFailedSwitchKeepsSelfMode'}    true      false       false         2.9192    {1×1 struct}
+    {'test_toolbox_ui_edges/testCloseDuringBackendChange' }    true      false       false        0.97727    {1×1 struct}
+    {'test_toolbox_ui_edges/testCloseDuringVerification'  }    true      false       false        0.69548    {1×1 struct}
+
+
+Final GUI numeric-format check: passed; real callbacks and screenshot export completed.
+PALLET_TEST_ENV: default MATLAB path; no third-party startup.
+setup_robotics_toolbox.m: 0 messages
+run_toolbox_demo.m: 1 messages
+  8 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+run_toolbox_tests.m: 0 messages
+record_toolbox_demo.m: 0 messages
+start_toolbox_palletizer.m: 0 messages
+palletizer_gui.m: 7 messages
+  46 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  71 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  75 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  172 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  173 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  202 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+  263 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
++pallet/toolboxModel.m: 1 messages
+  10 AGROW 变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。
++pallet/toolboxIK.m: 1 messages
+  10 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
++pallet/verifyToolbox.m: 3 messages
+  5 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+  62 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+  63 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。

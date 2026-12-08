@@ -9,5 +9,8 @@ if ~isscalar(T)||~isfinite(T)||T<=0, error('pallet:InvalidTime','PTP 总时长�
 tr.t=linspace(0,T,ceil(T/dt)+1)';
 [s,v,a,j]=pallet.timeLaw(tr.t,T,method); delta=q1-q0;
 tr.q=q0+s*delta; tr.qd=v*delta; tr.qdd=a*delta; tr.qddd=j*delta;
+if isfield(m,'robot') && strcmp(method,'quintic')
+    [tr.q,tr.qd,tr.qdd]=jtraj(q0,q1,tr.t);
+end
 tr.method=string(method); tr=pallet.cartesianState(tr,m);
 end

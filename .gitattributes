@@ -18,3 +18,7 @@
 assets/abb_irb1600/LICENSE whitespace=-blank-at-eof
 *.xacro whitespace=-blank-at-eof
 output/simulation/*.log whitespace=-blank-at-eol,-blank-at-eof
+output/toolbox/*.log whitespace=-blank-at-eol,-blank-at-eof
+# Preserve the exact upstream RTB9 source and license bytes.
+third_party/+rtb9/ikine.m -text whitespace=-blank-at-eol,-blank-at-eof
+third_party/+rtb9/*.txt -text whitespace=-blank-at-eol,-blank-at-eof

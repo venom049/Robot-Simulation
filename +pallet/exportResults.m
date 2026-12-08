@@ -30,7 +30,9 @@ end
 fig=figure('Visible','off','Color','w','Position',[50 50 1250 850]); cleanup=onCleanup(@()close(fig)); %#ok<NASGU>
 layout=tiledlayout(fig,2,2,'Padding','compact'); ax=gobjects(4,1);
 for k=1:4, ax(k)=nexttile(layout); end
-pallet.plotComparison(ax,data); title(layout,'同一 PTP 任务 / 相同 4 s 时间 / 三种自编插补','FontName','Microsoft YaHei');
+caption='同一 PTP 任务 / 相同 4 s 时间 / 三种自编插补';
+if isfield(m,'robot'), caption='同一 PTP / 五次 jtraj + 自编三次与七段 S / 工具箱运动学'; end
+pallet.plotComparison(ax,data); title(layout,caption,'FontName','Microsoft YaHei');
 exportgraphics(fig,fullfile(folder,'trajectory_comparison.png'),'Resolution',160);
 clf(fig); layout=tiledlayout(fig,3,1,'Padding','compact');
 values={tr.q*180/pi,tr.qd*180/pi,tr.qdd*180/pi}; labels={'关节角 / °','角速度 / °/s','角加速度 / °/s²'};
@@ -54,6 +56,10 @@ summary=struct('robot',m.name,'modelCommit',m.sourceCommit,'nominalReach_m',m.no
     'maxJointAccelerationRatio',tr.maxJointAccelerationRatio,'horizontalReach_m',ws.maxHorizontalRadius, ...
     'collisionCheck','sampled links, offset fixture, suction disk and carried box; no detected collisions', ...
     'scope','self-written kinematics and planning; no toolbox comparison or ADAMS dynamics yet');
+if isfield(m,'robot')
+    summary.backend=m.backend;
+    summary.scope='RTB9 DH fkine/jacob0, bundled ikine.m-new, jtraj; shared custom cubic/S/rounded CP; no ADAMS dynamics';
+end
 fid=fopen(fullfile(folder,'summary.json'),'w','n','UTF-8'); cleanupFile=onCleanup(@()fclose(fid)); %#ok<NASGU>
 fprintf(fid,'%s',jsonencode(summary,'PrettyPrint',true));
 end

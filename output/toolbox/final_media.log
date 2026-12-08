@@ -1,0 +1,271 @@
+Robotics, Vision & Control: (c) Peter Corke 1992-2011 http://www.petercorke.com
+- Robotics Toolbox for Matlab (release 9.10)
+ - pHRIWARE (release 1.1): pHRIWARE is Copyrighted by Bryan Moutrie (2013-2026) (c)
+
+Run rtbdemo to explore the toolbox
+- Machine Vision Toolbox for Matlab (release 3.4)
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: run_toolbox_demo (第 7 行)
+位置: export_toolbox_media (第 3 行)
+位置: run (第 112 行)] 
+                        robot: 'ABB IRB 1600-10/1.45'
+                  modelCommit: 'eefdf01c956a6f2129aacb88d598201feff3cf19'
+               nominalReach_m: 1.4500
+          sourceShelfLevels_m: [0.3000 0.7200 1.1400]
+                     boxCount: 6
+                   duration_s: 172.7260
+                      samples: 5738
+                     arcCount: 47
+              maxPoseResidual: 4.9994e-11
+           maxJointSpeedRatio: 0.2794
+    maxJointAccelerationRatio: 0.9426
+            horizontalReach_m: 1.7368
+               collisionCheck: 'sampled links, offset fixture, suction disk and carried box; no detected collisions'
+                        scope: 'RTB9 DH fkine/jacob0, bundled ikine.m-new, jtraj; shared custom cubic/S/rounded CP; no ADAMS dynamics'
+                      backend: 'Peter Corke RTB 9.10'
+
+            Check              MaxError     Tolerance
+    ______________________    __________    _________
+
+    "正解位置 / m"             6.8439e-16      1e-10  
+    "正解旋转矩阵"              6.0908e-16      1e-10  
+    "雅可比矩阵"               1.4439e-15      1e-10  
+    "工具箱逆解闭环"            6.8374e-11      1e-07  
+    "自编解析解经工具箱验证"      3.1843e-15      1e-07  
+    "jtraj 角度 / rad"        4.4409e-15      1e-10  
+    "jtraj 速度 / rad/s"      2.7686e-15      1e-10  
+    "jtraj 加速度 / rad/s²"    2.7253e-15      1e-10  
+    "ctraj 直线 / m"          2.2248e-16      1e-10  
+    "工作空间 / m"             1.0533e-15      1e-10  
+
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence] 
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 132 行)
+位置: export_toolbox_media (第 12 行)
+位置: run (第 112 行)] 
+Video saved: C:\Users\LiYingQi\Documents\ChatGPT\仿真大作业\output\toolbox\palletizer_demo.mp4
+              duration_s: 20
+               frameRate: 15
+                   width: 1250
+                  height: 834
+    simulationDuration_s: 172.7260
+                boxCount: 6
+          readbackPassed: 1
+
+
+Independent OpenCV readback: decoded all 300 frames; exported final frame shows 6/6 boxes and 172.7/172.7 s.

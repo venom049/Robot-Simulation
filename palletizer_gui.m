@@ -1,17 +1,22 @@
-function app=palletizer_gui(visible)
-%PALLETIZER_GUI Pure MATLAB desktop UI; no Robotics Toolbox calls.
+function app=palletizer_gui(visible,backend)
+%PALLETIZER_GUI Shared scene/UI with optional course Robotics Toolbox backend.
 if nargin<1, visible='on'; end
+if nargin<2, backend='self'; end
 root=fileparts(mfilename('fullpath')); m=pallet.model(); cfg=pallet.defaultConfig();
+if strcmp(backend,'toolbox'), m=pallet.toolboxModel(); end
+verification=[];
 sc=pallet.scene(cfg,m); q=homePose(); plan=[]; index=1; held=0; placed=0; busy=false; lastError="";
 baseTime=0; clockToken=[]; sceneHandles=[];
 bg=[.965 .976 .988]; ink=[.10 .16 .24]; blue=[.12 .35 .65]; green=[.04 .47 .36];
 fig=uifigure('Name','PALLET / 六轴智能码垛仿真','Position',[40 45 1400 900],'Visible',visible,'Color',bg);
 rootLayout=uigridlayout(fig,[3 2],'RowHeight',{62,'1x',36},'ColumnWidth',{304,'1x'},'Padding',[14 12 14 10],'RowSpacing',10,'ColumnSpacing',12,'BackgroundColor',bg);
-header=uigridlayout(rootLayout,[1 3],'ColumnWidth',{360,'1x',160},'BackgroundColor',ink,'Padding',[20 8 16 8]);
+header=uigridlayout(rootLayout,[1 3],'ColumnWidth',{360,'1x',220},'BackgroundColor',ink,'Padding',[20 8 16 8]);
 header.Layout.Row=1; header.Layout.Column=[1 2];
 uilabel(header,'Text','PALLET  /  智能码垛实验台','FontSize',22,'FontWeight','bold','FontColor',[1 1 1]);
-uilabel(header,'Text','ABB IRB 1600  ·  三层货架  ·  自编解析逆解','FontSize',13,'FontColor',[.77 .84 .92]);
-uilabel(header,'Text','自编程序 / MATLAB','FontSize',12,'FontColor',[.7 .9 .84],'HorizontalAlignment','right');
+modeLabel=uilabel(header,'Text','','FontSize',13,'FontColor',[.77 .84 .92]);
+backendDrop=uidropdown(header,'Items',{'自编程序','工具箱 / RVC1 · RTB9'},'ItemsData',{'self','toolbox'}, ...
+    'Value',backend,'ValueChangedFcn',@onBackend,'Tooltip','选择计算模式；切换后需重新规划');
+updateModeLabel();
 left=uitabgroup(rootLayout); left.Layout.Row=2; left.Layout.Column=1;
 taskTab=uitab(left,'Title','码垛设置','BackgroundColor','w'); jointTab=uitab(left,'Title','手动关节','BackgroundColor','w');
 controls=uigridlayout(taskTab,[16 2],'RowHeight',[{44},repmat({28},1,8),{38,34,34,26,50,64,'1x'}], ...
@@ -55,6 +60,12 @@ rpyLabel=uilabel(metrics,'Text','','FontSize',12);
 countLabel=uilabel(metrics,'Text','','FontSize',14,'FontWeight','bold','FontColor',green,'HorizontalAlignment','right');
 tabs=uitabgroup(right); tabs.Layout.Row=2;
 viewTab=uitab(tabs,'Title','三维仿真'); cmpTab=uitab(tabs,'Title','三种 PTP 插补'); curveTab=uitab(tabs,'Title','六关节曲线'); wsTab=uitab(tabs,'Title','工作空间');
+verifyTab=uitab(tabs,'Title','工具箱对照');
+verifyGrid=uigridlayout(verifyTab,[4 1],'RowHeight',{44,55,'1x',55},'Padding',[16 12 16 12]);
+verifyButton=uibutton(verifyGrid,'Text','运行工具箱交叉验证','ButtonPushedFcn',@onVerify,'FontWeight','bold');
+verifyLabel=uilabel(verifyGrid,'Text','验证 ABB 模型、双向逆解、jtraj、ctraj 与工作空间。','WordWrap','on');
+verifyTable=uitable(verifyGrid,'ColumnName',{'验证项目','最大误差','通过阈值'},'RowName',{},'ColumnWidth',{'auto',140,140});
+uilabel(verifyGrid,'Text','对照使用固定测试位姿和相同 PTP。当前任务的碰撞与限速结果，请查看规划状态。','WordWrap','on','FontColor',[.34 .41 .49]);
 vgrid=uigridlayout(viewTab,[1 1],'Padding',[4 4 4 4]); sceneAx=uiaxes(vgrid);
 cgrid=uigridlayout(cmpTab,[2 2],'Padding',[8 8 8 8]); cmpAxes=gobjects(4,1);
 for j=1:4, cmpAxes(j)=uiaxes(cgrid); end
@@ -76,7 +87,8 @@ fig.CloseRequestFcn=@onClose;
 render();
 app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseButton',pauseButton, ...
     'ResetButton',resetButton,'ExportButton',exportButton,'JointFields',jointFields,'JointSliders',jointSliders, ...
-    'ConfigFields',fields,'Timeline',timeline,'Timer',player,'State',@state,'Tabs',tabs,'SceneAxes',sceneAx,'WorkspaceButton',workspaceButton);
+    'ConfigFields',fields,'Timeline',timeline,'Timer',player,'State',@state,'Tabs',tabs,'SceneAxes',sceneAx,'WorkspaceButton',workspaceButton, ...
+    'Backend',backendDrop,'VerifyButton',verifyButton);
 
     function input=field(label,value,limits,row)
         lab=uilabel(controls,'Text',label); lab.Layout.Row=row; lab.Layout.Column=1;
@@ -88,7 +100,48 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
         result=pallet.ik(pose,m,m.seed);
     end
     function result=state()
-        result=struct('q',q,'plan',plan,'index',index,'held',held,'placed',placed,'busy',busy,'lastError',lastError,'scene',sc);
+        result=struct('q',q,'plan',plan,'index',index,'held',held,'placed',placed,'busy',busy,'lastError',lastError,'scene',sc, ...
+            'backend',backend,'verification',verification);
+    end
+    function updateModeLabel()
+        if strcmp(backend,'toolbox'), label='工具箱运动学'; else, label='自编解析运动学'; end
+        modeLabel.Text=['ABB IRB 1600  ·  三层货架  ·  ' label];
+    end
+    function onBackend(~,~)
+        if busy||~isgraphics(fig), return; end
+        requested=backendDrop.Value; stopPlayer(); setBusy(true);
+        message('正在切换计算模式…',false); drawnow;
+        if ~isgraphics(fig), return; end
+        try
+            if strcmp(requested,'toolbox'), candidate=pallet.toolboxModel(); else, candidate=pallet.model(); end
+            pose=[sc.R sc.home';0 0 0 1]; nextq=pallet.ik(pose,candidate,candidate.seed);
+            clearPlan(); m=candidate; backend=requested; q=nextq; sceneHandles=[];
+            updateModeLabel(); render(); lastError="";
+            cla(wsAx); title(wsAx,'切换模式后，请重新生成工作空间');
+            message('计算模式已切换，请重新规划任务。',false);
+        catch err
+            backendDrop.Value=backend; lastError=string(err.message); message("切换失败："+lastError,true);
+        end
+        setBusy(false);
+    end
+    function onVerify(~,~)
+        if busy||~isgraphics(fig), return; end
+        stopPlayer(); setBusy(true); message('正在校核独立 DH 模型、逆解和轨迹…',false); drawnow;
+        if ~isgraphics(fig), return; end
+        try
+            verification=pallet.verifyToolbox();
+            if ~isgraphics(fig), return; end
+            verifyTable.Data=[cellstr(verification.metrics.Check), ...
+                cellstr(compose('%.3e',verification.metrics.MaxError)), ...
+                cellstr(compose('%.1e',verification.metrics.Tolerance))];
+            verifyLabel.Text=sprintf('通过：%d 个位姿，%d 个工作空间点；正解位置最大误差 %.2e m。', ...
+                verification.sampleCount,verification.workspaceSamples,verification.maxFKPositionError_m);
+            lastError=""; tabs.SelectedTab=verifyTab; message('工具箱交叉验证通过。',false);
+        catch err
+            verification=[]; verifyTable.Data=[]; lastError=string(err.message);
+            verifyLabel.Text="验证失败："+lastError; message(verifyLabel.Text,true);
+        end
+        setBusy(false);
     end
     function message(text,isError)
         if ~isgraphics(fig), return; end
@@ -97,12 +150,13 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
     end
     function stopPlayer()
         if isvalid(player)&&strcmp(player.Running,'on'), stop(player); end
-        pauseButton.Enable='off';
+        if isgraphics(pauseButton), pauseButton.Enable='off'; end
     end
     function setBusy(value)
         if ~isgraphics(fig), return; end
         busy=value; if value, enabled='off'; else, enabled='on'; end
         planButton.Enable=enabled; resetButton.Enable=enabled; workspaceButton.Enable=enabled;
+        backendDrop.Enable=enabled; verifyButton.Enable=enabled;
         names=fieldnames(fields); for k=1:numel(names), fields.(names{k}).Enable=enabled; end
         set(jointFields,'Enable',enabled); set(jointSliders,'Enable',enabled);
         if ~value&&~isempty(plan), mode='on'; else, mode='off'; end
@@ -134,7 +188,7 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
     end
     function onPlan(~,~)
         if busy, return; end
-        clearPlan(); setBusy(true); message('正在计算解析逆解、圆弧过渡和碰撞预检…',false); drawnow;
+        clearPlan(); setBusy(true); message('正在计算逆运动学、圆弧过渡和碰撞预检…',false); drawnow;
         if ~isgraphics(fig), return; end
         try
             cfg=pallet.defaultConfig(); cfg.count=fields.count.Value; cfg.columns=fields.columns.Value; cfg.rows=fields.rows.Value;
@@ -207,7 +261,7 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
         tcpLabel.Text=sprintf('工具中心 TCP / m\nX %.3f    Y %.3f    Z %.3f',p);
         rpyLabel.Text=sprintf('姿态 RPY / °\nR %.1f    P %.1f    Y %.1f',rpy);
         countLabel.Text=sprintf('已码放  %02d / %02d\n夹持箱体  %02d',placed,sc.cfg.count,held);
-        jointTable.Data=[num2cell((1:6)'),num2cell([q' qd' qdd' m.qlim]*180/pi)];
+        jointTable.Data=[num2cell((1:6)'),cellstr(compose('%.2f',[q' qd' qdd' m.qlim]*180/pi))];
         for j=1:6, jointFields(j).Value=q(j)*180/pi; jointSliders(j).Value=q(j)*180/pi; end
     end
     function onWorkspace(~,~)
@@ -230,7 +284,9 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
         stopPlayer(); setBusy(true); message('正在导出 CSV、MAT 和结果图…',false); drawnow;
         if ~isgraphics(fig), return; end
         try
-            folder=fullfile(root,'output','simulation'); pallet.exportResults(plan,sc,m,folder);
+            if strcmp(backend,'toolbox'), outputName='toolbox'; else, outputName='simulation'; end
+            folder=fullfile(root,'output',outputName); pallet.exportResults(plan,sc,m,folder);
+            if strcmp(backend,'toolbox'), verification=pallet.verifyToolbox(folder); end
             if ~isgraphics(fig), return; end
             exportapp(fig,fullfile(folder,'gui_snapshot.png'));
             message("已导出到："+string(folder),false);

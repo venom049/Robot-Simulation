@@ -1,0 +1,24 @@
+{
+  "environment": {
+    "name": "Robotics Toolbox",
+    "version": "9.10.0",
+    "serialLink": "C:\\Users\\LiYingQi\\Documents\\Codex\\MATLAB-Toolboxes\\RVC1\\rvctools\\robot\\@SerialLink\\SerialLink.m",
+    "matlab": "25.2.0.2998904 (R2025b)",
+    "course": "RVC1, course modelling PDF pages 2-7"
+  },
+  "sampleCount": 102,
+  "workspaceSamples": 12001,
+  "maxFKPositionError_m": 6.8438743594178862E-16,
+  "maxFKRotationFrobenius": 6.0908312695197139E-16,
+  "maxJacobianFrobenius": 1.4439403067803779E-15,
+  "maxToolboxIKPoseResidual": 6.83737158170975E-11,
+  "maxAnalyticIKThroughToolboxResidual": 3.1843097469003165E-15,
+  "jtrajMaxQError_rad": 4.4408920985006262E-15,
+  "jtrajMaxQdError_rad_s": 2.7686186676589841E-15,
+  "jtrajMaxQddError_rad_s2": 2.7252505807595639E-15,
+  "ctrajMaxPositionError_m": 2.2247786310271853E-16,
+  "workspaceMaxPositionError_m": 1.0532500405730103E-15,
+  "horizontalReach_m": 1.7367649916492742,
+  "inverseSolver": "RTB9 bundled ikine.m-new (unchanged), pinv, perturbed seed",
+  "passed": true
+}

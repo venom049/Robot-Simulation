@@ -12,7 +12,9 @@ Thumbs.db
 # Publish the current deliverable, not skill downloads or superseded exports.
 /output/*
 !/output/simulation/
+!/output/toolbox/
 !/output/ABB_IRB1600_三层货架_自编程序.zip
+!/output/ABB_IRB1600_自编与工具箱.zip
 /output/simulation/*
 !/output/simulation/*.csv
 !/output/simulation/*.mat
@@ -22,3 +24,13 @@ Thumbs.db
 !/output/simulation/final_validation.log
 !/output/simulation/final_media.log
 !/output/simulation/video_readback.log
+/output/toolbox/*
+!/output/toolbox/*.csv
+!/output/toolbox/*.mat
+!/output/toolbox/*.json
+!/output/toolbox/*.png
+!/output/toolbox/*.mp4
+!/output/toolbox/final_validation.log
+!/output/toolbox/self_regression.log
+!/output/toolbox/final_media.log
+!/output/toolbox/layout_validation.log

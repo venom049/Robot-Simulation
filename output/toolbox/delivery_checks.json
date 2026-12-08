@@ -1,0 +1,12 @@
+{
+  "testCounts": {
+    "selfWritten": 30,
+    "toolboxCoreAndGUI": 10,
+    "toolboxAlternativeLayouts": 1
+  },
+  "allTestsPassed": true,
+  "videoDecodedFrames": 300,
+  "rtb9InverseSourceSHA256": "24e757e2344d561a24cb1da18dd17d0acc54c88dcda3c288e0c284e74d3ca750",
+  "review": "Ponytail independent review; close-window and failed-switch findings fixed and tested",
+  "limits": "Kinematic simulation; sampled collision checking; no ADAMS dynamics"
+}

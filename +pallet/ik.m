@@ -9,7 +9,11 @@ end
 if numel(seed)~=6||any(~isfinite(seed))||~isreal(seed)
     error('pallet:InvalidJoint','逆解种子必须是六个有限实数。');
 end
-seed=seed(:)'; R=T(1:3,1:3)*m.toolTransform(1:3,1:3)';
+seed=seed(:)';
+if isfield(m,'robot')
+    q=pallet.toolboxIK(T,m,seed); solutions=q; return;
+end
+R=T(1:3,1:3)*m.toolTransform(1:3,1:3)';
 w=T(1:3,4)-R*[m.flangeOffset+m.toolLength;0;-m.toolDrop];
 rho=hypot(w(1),w(2)); z=w(3)-m.baseHeight; L2=m.upperArm; L3=m.forearm;
 if rho<1e-10, yaw=seed(1); else, yaw=atan2(w(2),w(1)); end

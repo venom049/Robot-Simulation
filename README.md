@@ -1,4 +1,4 @@
-# ABB IRB 1600 三层货架码垛 · MATLAB 自编程序
+# ABB IRB 1600 三层货架码垛 · 自编程序与机器人工具箱
 
 在 MATLAB 中打开本文件夹，运行：
 
@@ -8,7 +8,19 @@ start_palletizer
 
 点击 **规划完整码垛任务 → 播放**。真实开源模型为 **ABB IRB 1600-10/1.45**。默认六箱分布在三层立架上，每层两箱；从正面吸取、水平退出，搬到工作台按每层三箱、两层排列。播放默认 5 倍速，数据仍使用真实规划秒数。
 
-当前已通过 **30 项测试**，包括 6/8/12 箱布局、三层取货、解析逆解、最小箱高和 GUI。视频与结果位于 `output/simulation/`；审查记录见 `docs/ABB改进验证.md`。
+工具箱部分按课件使用 **Peter Corke RVC1 / RTB 9.10**。直接运行：
+
+```matlab
+start_toolbox_palletizer
+```
+
+也可在界面右上角切换“自编程序 / 工具箱”。“工具箱对照”页可运行独立 DH 模型、双向逆解、`jtraj`、`ctraj` 和工作空间验证。安装与 DH 推导见 [工具箱建模与验证](docs/工具箱建模与验证.md)。
+
+当前已通过 **41 项测试（自编 30 + 工具箱 11）**，包括 6/8/12 箱布局、三层取货、运动学对照和 GUI。工具箱结果位于 `output/toolbox/`，原自编结果位于 `output/simulation/`。
+
+[工具箱演示视频](output/toolbox/palletizer_demo.mp4) · [两个版本完整项目包](output/ABB_IRB1600_自编与工具箱.zip) · [工具箱验证说明](docs/工具箱建模与验证.md)
+
+![工具箱模式与对照页](output/toolbox/gui_verification.png)
 
 [演示视频](output/simulation/palletizer_demo.mp4) · [完整项目包](output/ABB_IRB1600_三层货架_自编程序.zip) · [验证记录](docs/ABB改进验证.md)
 
@@ -31,9 +43,13 @@ start_palletizer
 run_tests      % 数学、完整任务、GUI 控件回调测试
 run_demo       % 运行默认任务并导出数据、曲线、点云和完成场景
 record_demo    % 生成约 20 秒的 MP4 码垛动画
+
+run_toolbox_tests % 工具箱专项数学、任务与 GUI 测试
+run_toolbox_demo  % 工具箱实际计算任务 + 对照验证，保存 output/toolbox
+record_toolbox_demo % 工具箱任务视频
 ```
 
-环境：已在 Windows、MATLAB R2025b 验证。使用 MATLAB 基础函数及其原生 GUI、单元测试和绘图功能，不调用 Peter Corke Robotics Toolbox、Robotics System Toolbox、Optimization Toolbox 或 Symbolic Math Toolbox。
+环境：Windows、MATLAB R2025b。默认自编模式使用 MATLAB 基础函数及其原生 GUI、单元测试和绘图功能，无需机器人工具箱。工具箱模式额外使用课件指定的 Peter Corke RTB 9.10，不需要 MathWorks Robotics System Toolbox、Optimization Toolbox 或 Symbolic Math Toolbox。
 
 `tests/isolated/startup.m` 仅用于自动测试进程，恢复该进程的默认 MATLAB 路径，避免本机第三方启动脚本影响测试；不修改个人 MATLAB 配置。
 
@@ -67,4 +83,6 @@ record_demo    % 生成约 20 秒的 MP4 码垛动画
 
 ABB 标称臂展为 1.45 m。工作空间中的 TCP 还包含本项目的 220 mm 延长、80 mm 下偏置吸盘夹具，不能将其范围直接当作 ABB 标称臂展。正逆运动学和规划由本项目自编，开放模型来源与公式详见 `docs/算法说明.md`。
 
-课程后续仍需：机器人工具箱对照验证、ADAMS/MATLAB 动力学联合仿真，以及按老师模板整理最终 Word、PPT。当前轨迹 CSV 可作为后续驱动数据，但不等于已完成联合仿真。
+机器人工具箱阶段已加入独立 DH 建模、正逆运动学对照、轨迹和工作空间验证及同场景 GUI。工具箱输出独立保存在 `output/toolbox/`，自编输出仍在 `output/simulation/`。
+
+课程后续仍需：ADAMS/MATLAB 动力学联合仿真，以及按老师模板整理最终 Word、PPT。当前轨迹 CSV 可作为后续驱动数据，但不等于已完成联合仿真。
