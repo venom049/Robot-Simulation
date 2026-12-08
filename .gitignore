@@ -1,0 +1,24 @@
+# Local previews, editor backups, and development history.
+/tmp/
+__pycache__/
+*.pyc
+*.asv
+.DS_Store
+Thumbs.db
+/docs/progress.md
+/docs/代码审查.md
+/docs/superpowers/
+
+# Publish the current deliverable, not skill downloads or superseded exports.
+/output/*
+!/output/simulation/
+!/output/ABB_IRB1600_三层货架_自编程序.zip
+/output/simulation/*
+!/output/simulation/*.csv
+!/output/simulation/*.mat
+!/output/simulation/*.json
+!/output/simulation/*.png
+!/output/simulation/*.mp4
+!/output/simulation/final_validation.log
+!/output/simulation/final_media.log
+!/output/simulation/video_readback.log

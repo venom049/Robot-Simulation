@@ -1,0 +1,20 @@
+{
+  "robot": "ABB IRB 1600-10/1.45",
+  "modelCommit": "eefdf01c956a6f2129aacb88d598201feff3cf19",
+  "nominalReach_m": 1.45,
+  "sourceShelfLevels_m": [
+    0.3,
+    0.72,
+    1.14
+  ],
+  "boxCount": 6,
+  "duration_s": 172.72598872151,
+  "samples": 5738,
+  "arcCount": 47,
+  "maxPoseResidual": 1.3977350734622111E-15,
+  "maxJointSpeedRatio": 0.27939537868994113,
+  "maxJointAccelerationRatio": 0.94259590913375446,
+  "horizontalReach_m": 1.7367649916492742,
+  "collisionCheck": "sampled links, offset fixture, suction disk and carried box; no detected collisions",
+  "scope": "self-written kinematics and planning; no toolbox comparison or ADAMS dynamics yet"
+}

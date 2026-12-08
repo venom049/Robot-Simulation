@@ -1,0 +1,79 @@
+PALLET_TEST_ENV: default MATLAB path; no third-party startup.
+正在运行 test_abb_rack
+.......
+已完成 test_abb_rack
+__________
+
+正在运行 test_core
+.........
+已完成 test_core
+__________
+
+正在运行 test_export
+.
+已完成 test_export
+__________
+
+正在运行 test_gui
+......
+已完成 test_gui
+__________
+
+正在运行 test_task
+.......
+已完成 test_task
+__________
+
+                              Name                              Passed    Failed    Incomplete    Duration       Details   
+    ________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_abb_rack/testShelfHasThreeRealLevels'           }    true      false       false         0.35617    {1×1 struct}
+    {'test_abb_rack/testOriginalMeshAssets'                }    true      false       false        0.022627    {1×1 struct}
+    {'test_abb_rack/testRelocatedSimulationUsesLocalMeshes'}    true      false       false         0.12732    {1×1 struct}
+    {'test_abb_rack/testAgainstOriginalXacroFrames'        }    true      false       false         0.10736    {1×1 struct}
+    {'test_abb_rack/testUpperShelfIsAnObstacle'            }    true      false       false        0.054694    {1×1 struct}
+    {'test_abb_rack/testExtractBeforeChangingShelfHeight'  }    true      false       false          5.7353    {1×1 struct}
+    {'test_abb_rack/testSuctionDiskAtMinimumBoxHeight'     }    true      false       false           5.047    {1×1 struct}
+    {'test_core/testRandomExactWristSingularities'         }    true      false       false         0.28511    {1×1 struct}
+    {'test_core/testKnownZeroPose'                         }    true      false       false         0.03567    {1×1 struct}
+    {'test_core/testCanonicalRPYAtPitchSingularity'        }    true      false       false        0.021976    {1×1 struct}
+    {'test_core/testAnalyticInverseRoundTrip'              }    true      false       false        0.054666    {1×1 struct}
+    {'test_core/testWristSingularities'                    }    true      false       false       0.0038209    {1×1 struct}
+    {'test_core/testUnreachableAndInvalidInput'            }    true      false       false         0.11436    {1×1 struct}
+    {'test_core/testJacobianAgainstPoseDifference'         }    true      false       false        0.013811    {1×1 struct}
+    {'test_core/testTimeLaws'                              }    true      false       false        0.030299    {1×1 struct}
+    {'test_core/testJointTrajectoryEndpoints'              }    true      false       false        0.020482    {1×1 struct}
+    {'test_export/testActualExport'                        }    true      false       false          15.903    {1×1 struct}
+    {'test_gui/testManualControlInvalidatesPlan'           }    true      false       false          2.2847    {1×1 struct}
+    {'test_gui/testPlanPlaybackResetAndClose'              }    true      false       false          10.555    {1×1 struct}
+    {'test_gui/testInvalidInputDoesNotLeaveStalePlan'      }    true      false       false          8.4736    {1×1 struct}
+    {'test_gui/testManualReachRemainsVisible'              }    true      false       false         0.83275    {1×1 struct}
+    {'test_gui/testConfigInvalidatesComparison'            }    true      false       false          7.8219    {1×1 struct}
+    {'test_gui/testCloseDuringPlanning'                    }    true      false       false          1.9768    {1×1 struct}
+    {'test_task/testRoundedCornerGeometry'                 }    true      false       false        0.023267    {1×1 struct}
+    {'test_task/testInvalidScene'                          }    true      false       false        0.048138    {1×1 struct}
+    {'test_task/testSixBoxTask'                            }    true      false       false          5.1024    {1×1 struct}
+    {'test_task/testPayloadCollisionDetected'              }    true      false       false        0.010389    {1×1 struct}
+    {'test_task/testAlternativeLayouts'                    }    true      false       false          19.295    {1×1 struct}
+    {'test_task/testTCPPenetration'                        }    true      false       false        0.010276    {1×1 struct}
+    {'test_task/testSmallArcAcceleration'                  }    true      false       false          3.6285    {1×1 struct}
+
+    {'MATLAB'}
+
+palletizer_gui.m:41 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:60 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:64 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:120 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:121 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:150 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+palletizer_gui.m:211 FXUP 外层循环索引  'j' 设置在嵌套函数内部。
+record_demo.m:14 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+record_demo.m:18 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+drawScene.m:64 ALIGN 此关键字可能未与其在第 66 行上的匹配 END 对齐。
+exportResults.m:30 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+exportResults.m:57 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+planTask.m:30 FXUP 外层循环索引  'k' 设置在嵌套函数内部。
+planTask.m:68 FXUP 外层循环索引  'k' 设置在嵌套函数内部。
+planTask.m:77 FXUP 外层循环索引  'k' 设置在嵌套函数内部。
+workspace.m:4 MSNU 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+CHECKCODE_MESSAGES=16

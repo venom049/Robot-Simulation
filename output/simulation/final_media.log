@@ -1,0 +1,22 @@
+PALLET_TEST_ENV: default MATLAB path; no third-party startup.
+                        robot: 'ABB IRB 1600-10/1.45'
+                  modelCommit: 'eefdf01c956a6f2129aacb88d598201feff3cf19'
+               nominalReach_m: 1.4500
+          sourceShelfLevels_m: [0.3000 0.7200 1.1400]
+                     boxCount: 6
+                   duration_s: 172.7260
+                      samples: 5738
+                     arcCount: 47
+              maxPoseResidual: 1.3977e-15
+           maxJointSpeedRatio: 0.2794
+    maxJointAccelerationRatio: 0.9426
+            horizontalReach_m: 1.7368
+               collisionCheck: 'sampled links, offset fixture, suction disk and carried box; no detected collisions'
+                        scope: 'self-written kinematics and planning; no toolbox comparison or ADAMS dynamics yet'
+
+Video saved: C:\Users\LiYingQi\Documents\ChatGPT\仿真大作业\output\simulation\palletizer_demo.mp4
+    duration_s: 20
+     frameRate: 15
+         width: 1250
+        height: 834
+

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "base_link.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/base_link.stl",
+    "sha256": "A77B3AA83A74D148B78F976444015EF7D40F1F9EFBF76398DA60864A219526C7",
+    "bytes": 73684
+  },
+  {
+    "file": "link_1.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/link_1.stl",
+    "sha256": "57C2169C683722D4032D964A2ADA05DA05F4E8F415AB24CA3BC1E6895E80404A",
+    "bytes": 317384
+  },
+  {
+    "file": "link_2.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600_x_145/visual/link_2.stl",
+    "sha256": "286C493A3E888093B7512C5E3CFAA9F2B8053F740BAF16A7DC234476CF1147D1",
+    "bytes": 292384
+  },
+  {
+    "file": "link_3.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/link_3.stl",
+    "sha256": "6A6A4E5B56825FFD97E04F36C5A58671637AA5D67BF7FF1EC9E8362661E2FAF1",
+    "bytes": 228284
+  },
+  {
+    "file": "link_4.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/link_4.stl",
+    "sha256": "DB1787E59F716F50C490B5A38853A5198802C99A42CEAAB44A532F5BBB710F92",
+    "bytes": 145884
+  },
+  {
+    "file": "link_5.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/link_5.stl",
+    "sha256": "556EF14B66CD2E545A93BE1884383A21F187E8B5EEC83C289C22380945EDA0A3",
+    "bytes": 54884
+  },
+  {
+    "file": "link_6.stl",
+    "source": "https://raw.githubusercontent.com/ros-industrial/abb/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb1600_support/meshes/irb1600/visual/link_6.stl",
+    "sha256": "BCD9BD6D7FDAE99563EDBEF423D1AE9A04F1D13ECC6B6EEA681CC783ABD2F752",
+    "bytes": 63084
+  }
+]
