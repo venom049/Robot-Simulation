@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<style>
+* { margin:0; padding:0; pointer-events:none }
+html,body { width:100%; height:100%; overflow:hidden; background:transparent }
+#view { position:absolute; inset:0; visibility:hidden; overflow:hidden; background:#f8f6ee }
+.band { position:absolute; top:50%; width:max(533.333333vh,300vw); aspect-ratio:16/3;
+        will-change:transform; transform:translate3d(0,-50%,0) }
+.band img { display:block; width:100%; height:100%; position:absolute; top:0; left:0 }
+.band img+img { left:100% }
+/* Screen-space scrim. Clear sides, low contrast behind the arm, a fixed work surface. */
+.veil,.dust {position:absolute; inset:0; z-index:4}
+.veil {background:radial-gradient(ellipse 46% 64% at 50% 50%, rgba(248,246,238,.78) 0%, rgba(248,246,238,.72) 40%, rgba(248,246,238,.56) 70%, rgba(248,246,238,0) 100%)}
+.dust {background:linear-gradient(to bottom, rgba(255,248,230,.09),rgba(246,239,220,.08) 44%, rgba(244,234,215,.25) 60%, rgba(241,231,215,.97) 78%, #f7f4eb)}
+</style>
+<body>
+<div id="view" aria-hidden="true"><div class="dust"></div><div class="veil"></div></div>
+<script>
+'use strict';
+// Pixels per second at a 720 px viewport height, then initial offset in texture pixels.
+const layers = [['sky',0.45,710], ['ridge',1.12,480], ['town',2.48,22], ['court',4.30,80]];
+function mount(frame) {
+    // Only the axes and legend of the 3-D page share this MATLAB grid.
+    const w=frame.parentElement, p=w.parentElement, a=p.querySelector(':scope > .canvasNode');
+    if (!a || !a.querySelector('canvas')) return null;
+    const before=[p.style.isolation,a.style.zIndex,a.style.filter];
+    // The R2025b canvas also paints the grid's paper colour. Remove only that colour.
+    const doc=p.ownerDocument, id='sandKey'+Math.random().toString(36).slice(2);
+    const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
+    const table=v=>Array.from({length:256},(_,i)=>Math.abs(i-v)<=1?1:0).join(' ');
+    svg.innerHTML='<defs><filter x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB" id="'+id+'"><feComponentTransfer>'+['R','G','B'].map((k,i)=>'<feFunc'+k+' type="discrete" tableValues="'+table([248,246,238][i])+'"/>').join('')+'</feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 -1 0 3" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in"/></filter></defs>';
+    w.appendChild(svg);
+    a.style.filter='url(#'+id+')';
+    p.style.isolation='isolate';
+    w.style.pointerEvents='none';
+    w.style.zIndex='0';
+    a.style.zIndex='1';
+    frame.tabIndex=-1;
+    return () => {
+        svg.remove();
+        [p.style.isolation,a.style.zIndex,a.style.filter]=before;
+    };
+}
+function setup(api) {
+    const view=document.getElementById('view'), start=performance.now();
+    const running=[];
+    let restore, observer, pending, visible=false, disposed=false;
+    let active=true, onscreen=true;
+    function dispose() {
+        disposed=true;
+        if(observer) observer.disconnect();
+        if(pending) pending.disconnect();
+        running.forEach(({anim})=>anim.cancel());
+        view.replaceChildren();
+        if(restore) restore();
+    }
+    function sync() {
+        const on=active && onscreen;
+        if(disposed || on===visible) return;
+        visible=on;
+        const elapsed=performance.now()-start;
+        for(const {anim,duration,offset} of running) {
+            if(!on) { anim.pause(); continue; }
+            anim.currentTime=((1-offset/4096)*duration + elapsed)%duration;
+            anim.play();
+        }
+    }
+    async function load([name,speed,offset]) {
+        const band=document.createElement('div');
+        band.className='band';
+        const img=new Image();
+        img.src=name+'.png';
+        band.append(img,img.cloneNode());
+        view.appendChild(band);
+        await img.decode();
+        if(disposed) return;
+        const duration=1000*720*(16/3)/speed;
+        const anim=band.animate([
+            {transform:'translate3d(-100%,-50%,0)'},
+            {transform:'translate3d(0%,-50%,0)'}
+        ],{duration,iterations:Infinity,easing:'linear'});
+        anim.pause();
+        running.push({anim,duration,offset});
+    }
+    window.addEventListener('pagehide',dispose,{once:true});
+    function attach() {
+        if(disposed) return;
+        restore=mount(window.frameElement);
+        if(!restore) return;
+        pending.disconnect();
+        api.addEventListener('active', e=>{active=Boolean(e.Data); sync();});
+        observer=new IntersectionObserver(entries=>{onscreen=entries[0].isIntersecting; sync();});
+        observer.observe(view);
+        view.style.visibility='visible';
+        sync();
+        api.Data='ready';
+    }
+    const host=window.frameElement?.parentElement;
+    if (!host) {api.Data='paper'; return;}
+    host.style.pointerEvents='none';
+    Promise.all(layers.map(load)).then(()=>{
+        if(disposed) return;
+        // A fresh figure may finish decoding before MATLAB attaches the native canvas.
+        pending=new MutationObserver(attach);
+        pending.observe(host.parentElement,{childList:true,subtree:true});
+        attach();
+    }).catch(()=>{dispose();api.Data='paper';});
+}
+</script></body></html>

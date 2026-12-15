@@ -14,26 +14,32 @@ start_palletizer
 start_toolbox_palletizer
 ```
 
-也可在界面右上角切换“自编程序 / 工具箱”。“工具箱对照”页可运行独立 DH 模型、双向逆解、`jtraj`、`ctraj` 和工作空间验证。安装与 DH 推导见 [工具箱建模与验证](docs/工具箱建模与验证.md)。
+也可在界面右上角切换“自编程序”和“机器人工具箱 / RVC1 RTB9”。切换成功后需要重新规划任务。“工具箱对照”页可运行独立 DH 模型、双向逆解、`jtraj`、`ctraj` 和工作空间验证。安装与 DH 推导见 [工具箱建模与验证](docs/工具箱建模与验证.md)。
 
-当前已通过 **41 项测试（自编 30 + 工具箱 11）**，包括 6/8/12 箱布局、三层取货、运动学对照和 GUI。工具箱结果位于 `output/toolbox/`，原自编结果位于 `output/simulation/`。
+回归测试覆盖 6/8/12 箱布局、三层取货、运动学对照和 GUI。工具箱结果位于 `output/toolbox/`，原自编结果位于 `output/simulation/`。
 
 [工具箱演示视频](output/toolbox/palletizer_demo.mp4) · [两个版本完整项目包](output/ABB_IRB1600_自编与工具箱.zip) · [工具箱验证说明](docs/工具箱建模与验证.md)
 
-![工具箱模式与对照页](output/toolbox/gui_verification.png)
+![三层货架码垛任务，机械臂正在搬运第 4 箱](output/panorama/motion.png)
+
+[动态全景实机录屏](output/panorama/console.mp4) · [原界面](output/simulation/gui_motion.png) · [工具箱模式完成状态](output/panorama/toolbox.png) · [四层背景与测试记录](docs/动态全景.md)
+
+三维仿真打开后自动从本地加载全景。暂停或复位只影响机器人。查看曲线、工作空间或工具箱对照时背景停止绘制，回到三维仿真时按已过时间接续。背景资源缺失时仍可在原浅色底上操作机器人。
 
 [演示视频](output/simulation/palletizer_demo.mp4) · [完整项目包](output/ABB_IRB1600_三层货架_自编程序.zip) · [验证记录](docs/ABB改进验证.md)
 
-![ABB 三层货架码垛界面](output/simulation/gui_snapshot.png)
+[工具箱对照页](output/toolbox/gui_verification.png) · [三种 PTP 插补](output/simulation/trajectory_comparison.png) · [六关节曲线](output/simulation/joint_profiles.png)
 
 ## 使用界面
 
-- **码垛设置**：箱体数量、每层行列、长宽高、搬运速度、安全抬升。改变参数后必须重新规划。
+顶部切换计算模式，左侧切换任务参数和手动关节，中央选择三维场景或分析图表。右侧实时显示末端位姿、六关节数据和码放进度。底部可以播放、暂停、复位、调速和拖动时间轴，状态栏会提示规划结果或碰撞原因。
+
+- **码垛任务**：箱体数量、每层行列、长宽高、搬运速度、安全抬升。改变参数后必须重新规划。
 - **手动关节**：J1–J6 独立角度输入或滑块，实时更新 TCP 位置、RPY 姿态及关节表。手动移动会清除任务计划。
-- **三维仿真**：橙色待搬运、黄色吸附中、绿色已码放。播放、暂停、复位和时间轴检查。
+- **三维仿真**：牛皮纸色表示待取，琥珀色表示吸附中，青绿色表示已码放。虚线表示完整路径，蓝色实线表示已经走过的轨迹。
 - **三种 PTP 插补**：相同起终点、相同 4 s 时长，对比三次、五次和七段 S 曲线。
 - **六关节曲线 / 工作空间**：检查角度、速度、加速度以及限位下的可达点云。
-- **导出数据与图片**：保存当前任务到 `output/simulation/`，包括 CSV、MAT、PNG 和 JSON 指标。
+- **导出数据与图片**：自编模式保存到 `output/simulation/`，工具箱模式保存到 `output/toolbox/`。两者均包含 CSV、MAT、PNG 和 JSON。
 
 箱体尺寸、数量和排列必须同时满足货架尺寸、工作台尺寸及机器人可达性。界面会说明失败原因；失败的计划不会播放。
 
@@ -58,6 +64,8 @@ record_toolbox_demo % 工具箱任务视频
 | 文件 | 用途 |
 |---|---|
 | `start_palletizer.m` / `palletizer_gui.m` | GUI 入口与控件逻辑 |
+| `+pallet/theme.m` / `styleAxes.m` / `styleJoints.m` | 控制台配色、字体和图表样式 |
+| `assets/ui/` | 原创 SVG 图标与庭院插图 |
 | `+pallet/model.m` | ABB 原始关节原点/轴、限位、速度、偏置吸盘 |
 | `+pallet/fk.m` / `ik.m` / `jacobian.m` | 正运动学、解析逆解、几何雅可比 |
 | `+pallet/timeLaw.m` / `jointTrajectory.m` | 三次、五次、真正七段 S 曲线和 PTP |

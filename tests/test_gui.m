@@ -11,6 +11,29 @@ verifyEqual(t,char(app.PlayButton.Enable),'off');
 verifyEqual(t,app.JointSliders(1).Value,25,'AbsTol',1e-10);
 end
 
+function testLocalPanorama(t)
+root=fileparts(fileparts(mfilename('fullpath')));
+verifyEmpty(t,pallet.panorama([],tempname));  % Missing folder keeps the original scene.
+for layer=["sky","ridge","town","court"]
+    [rgb,~,alpha]=imread(fullfile(root,"assets","environment",layer+".png"));
+    verifySize(t,rgb,[768 4096 3]);
+    verifySize(t,alpha,[768 4096]);
+    verifyEqual(t,max(alpha(:)),uint8(255));
+    if layer~="sky"
+        verifyEqual(t,min(alpha(:)),uint8(0));
+        verifyTrue(t,any(alpha(:)>0 & alpha(:)<255));
+    end
+end
+app=palletizer_gui('off'); clean=onCleanup(@()deleteIfValid(app.Figure)); %#ok<NASGU>
+bg=findall(app.Figure,'Tag','PalletPanorama');
+assertNumElements(t,bg,1);
+verifyEqual(t,bg.Parent,app.SceneAxes.Parent);
+verifyEqual(t,bg.Layout.Row,1);
+verifyEqual(t,bg.Layout.Column,1);
+close(app.Figure);
+verifyFalse(t,isgraphics(bg));
+end
+
 function testPlanPlaybackResetAndClose(t)
 app=palletizer_gui('off'); clean=onCleanup(@()deleteIfValid(app.Figure)); %#ok<NASGU>
 feval(app.PlanButton.ButtonPushedFcn,app.PlanButton,[]);
@@ -77,4 +100,23 @@ closer=timer('StartDelay',.05,'TimerFcn',@(~,~)close(app.Figure));
 timerCleanup=onCleanup(@()delete(closer)); %#ok<NASGU>
 start(closer); feval(app.PlanButton.ButtonPushedFcn,app.PlanButton,[]);
 verifyFalse(t,isgraphics(app.Figure)); verifyFalse(t,isvalid(app.Timer));
+end
+
+function testConsoleNavigation(t)
+app=palletizer_gui('off'); clean=onCleanup(@()deleteIfValid(app.Figure)); %#ok<NASGU>
+jointButton=findall(app.Figure,'Tag','jointControl');
+assertNumElements(t,jointButton,1);
+app.Figure.Position=[1 1 1326 658];
+feval(app.Figure.SizeChangedFcn,app.Figure,[]);
+verifyEqual(t,app.ConfigFields.count.Value,6);
+feval(jointButton.ButtonPushedFcn,jointButton,[]);
+verifyEqual(t,char(app.JointFields(1).Parent.Visible),'on');
+verifyEqual(t,char(app.ConfigFields.count.Parent.Visible),'off');
+verifyEqual(t,char(app.PlanButton.Visible),'on');
+for name=["三种 PTP 插补","六关节曲线","工作空间","工具箱对照","三维仿真"]
+    b=findall(app.Figure,'Tag','viewSelector','Text',char(name));
+    assertNumElements(t,b,1);
+    feval(b.ButtonPushedFcn,b,[]);
+    verifyEqual(t,string(app.Tabs.SelectedTab.Title),name);
+end
 end

@@ -13,6 +13,9 @@ Thumbs.db
 /output/*
 !/output/simulation/
 !/output/toolbox/
+!/output/panorama/
+/scripts/panorama/bin/
+/scripts/panorama/obj/
 !/output/ABB_IRB1600_三层货架_自编程序.zip
 !/output/ABB_IRB1600_自编与工具箱.zip
 /output/simulation/*

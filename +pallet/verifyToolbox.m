@@ -60,7 +60,8 @@ writetable(array2table([self.t line expected],'VariableNames',{'time_s','rtb_x',
 save(fullfile(folder,'toolbox_validation.mat'),'report','q','errors','self','toolbox');
 json=rmfield(report,'metrics'); fid=fopen(fullfile(folder,'toolbox_validation.json'),'w','n','UTF-8');
 fileCleanup=onCleanup(@()fclose(fid)); fprintf(fid,'%s',jsonencode(json,'PrettyPrint',true)); %#ok<NASGU>
-f=figure('Visible','off','Color','w','Position',[40 40 1100 760]); figCleanup=onCleanup(@()close(f)); %#ok<NASGU>
+c=pallet.theme();
+f=figure('Visible','off','Color',c.paper,'Position',[40 40 1100 760]); figCleanup=onCleanup(@()close(f)); %#ok<NASGU>
 tl=tiledlayout(f,2,2,'Padding','compact');
 ax=nexttile(tl); semilogy(ax,max(errors(:,1:3),eps),'LineWidth',1); grid(ax,'on');
 title(ax,'独立模型：正运动学与雅可比'); xlabel(ax,'测试位姿'); ylabel(ax,'误差范数'); legend(ax,{'位置','旋转矩阵','雅可比'});
@@ -73,5 +74,6 @@ ax=nexttile(tl); plot(ax,self.t,vecnorm(self.v,2,2),'LineWidth',2); hold(ax,'on'
 plot(ax,toolbox.t(1:20:end),vecnorm(toolbox.v(1:20:end,:),2,2),'o'); grid(ax,'on');
 title(ax,'相同 PTP 的末端速度'); xlabel(ax,'时间 / s'); ylabel(ax,'速度 / m/s'); legend(ax,{'自编','工具箱'});
 set(findall(f,'-property','FontName'),'FontName','Microsoft YaHei');
-exportgraphics(f,fullfile(folder,'toolbox_validation.png'),'Resolution',150);
+pallet.styleAxes(findall(f,'Type','axes'));
+exportgraphics(f,fullfile(folder,'toolbox_validation.png'),'Resolution',150,'BackgroundColor',c.paper);
 end

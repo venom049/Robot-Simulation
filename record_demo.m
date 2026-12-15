@@ -11,7 +11,8 @@ else
 end
 filename=fullfile(folder,'palletizer_demo.mp4');
 modeLabel='自编程序'; if isfield(m,'robot'), modeLabel='RVC1 工具箱'; end
-fig=figure('Color','w','Position',[60 60 1200 800],'Visible','off','MenuBar','none','ToolBar','none','PaperPositionMode','auto');
+c=pallet.theme();
+fig=figure('Color',c.paper,'Position',[60 60 1200 800],'Visible','off','MenuBar','none','ToolBar','none','PaperPositionMode','auto');
 figCleanup=onCleanup(@()closeFigure(fig)); %#ok<NASGU>
 ax=axes(fig); h=pallet.drawScene(ax,m,sc,tr.q(1,:),0,0);
 set(h.fullPath,'XData',tr.p(:,1),'YData',tr.p(:,2),'ZData',tr.p(:,3));
