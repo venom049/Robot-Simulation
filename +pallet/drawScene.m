@@ -4,15 +4,15 @@ if nargin<7||isempty(h)
     c=pallet.theme();
     cla(ax); hold(ax,'on'); pallet.styleAxes(ax);
     ax.FontSize=10; ax.Color=c.paper;
-    floorColor=[.86 .83 .76];
+    floorColor=c.floor;
     patch(ax,[-.60 1.55 1.55 -.60],[-1.35 -1.35 .75 .75],zeros(1,4),floorColor, ...
         'FaceLighting','none','EdgeColor',c.line);
-    for x=-.4:.2:1.5, plot3(ax,[x x],[-1.35 .75],[.001 .001],'Color',floorColor*.9); end
-    for y=-1.2:.2:.6, plot3(ax,[-.6 1.55],[y y],[.001 .001],'Color',floorColor*.9); end
+    for x=-.4:.2:1.5, plot3(ax,[x x],[-1.35 .75],[.001 .001],'Color',floorColor*.915); end
+    for y=-1.2:.2:.6, plot3(ax,[-.6 1.55],[y y],[.001 .001],'Color',floorColor*.915); end
     % The oblique shadows are purely visual. All solid bounds come from the scene.
     for i=1:size(sc.obstacles,1)
         b=sc.obstacles(i,:); center=(b([1 3 5])+b([2 4 6]))/2; s=b([2 4 6])-b([1 3 5]);
-        if i<=4, color=c.chalk; elseif i<=10, color=c.blue; else, color=c.slate; end
+        if i<=4, color=c.deck; elseif i<=10, color=c.rack; else, color=c.slate; end
         block(ax,center,s,color);
         if i<=4 || b(5)==0
             shadow(ax,center(1:2),s(1:2),b(6),.11);
@@ -25,17 +25,26 @@ if nargin<7||isempty(h)
     for b=[sc.shelf;sc.table]'
         xx=b([1 2 2 1 1])+[-.045;.045;.045;-.045;-.045];
         yy=b([3 3 4 4 3])+[-.045;-.045;.045;.045;-.045];
-        plot3(ax,xx,yy,.004*ones(5,1),'--','Color',c.ochre,'LineWidth',1.35);
+        plot3(ax,xx,yy,.004*ones(5,1),'-','Color',c.safety,'LineWidth',2.1,'HitTest','off');
+        % Painted corner chevrons, outside the solid model and collision data.
+        for edge=[1 3]
+            dir=2-edge;
+            for k=0:3
+                a=xx(edge)+dir*(.008+.038*k); b0=yy(edge);
+                patch(ax,a+dir*[0 .018 .034 .016],b0+dir*[-.016 -.016 .016 .016], ...
+                    .007*ones(1,4),c.ink,'FaceLighting','none','EdgeColor','none','HitTest','off');
+            end
+        end
     end
     signArgs={'FontName',c.display,'FontWeight','bold','HorizontalAlignment','center','Clipping','off'};
-    text(ax,1.2,0,1.775,'P I C K',signArgs{:},'Color',c.blue,'FontSize',14);
+    text(ax,1.2,0,1.775,'P I C K',signArgs{:},'Color',c.rack,'FontSize',14);
     text(ax,1.33,-1.28,.42,'STACK',signArgs{:},'Color',c.ink,'FontSize',11);
     for level=1:3
-        text(ax,1.48,-.62,sc.levels(level)+.035,sprintf('L%d',level),signArgs{:},'FontSize',11,'Color',c.blue);
+        text(ax,1.48,-.62,sc.levels(level)+.035,sprintf('L%d',level),signArgs{:},'FontSize',10,'Color',c.ink,'BackgroundColor',c.safety,'Margin',1);
     end
     h.meshes=pallet.meshes(m); h.links=gobjects(7,1);
     for j=1:7
-        color=[1 .35 .045]; if j==1||j==7, color=c.slate; end
+        color=[1 .35 .045]; if j==1||j==7, color=c.ink; end
         h.links(j)=patch(ax,'Faces',h.meshes{j}.faces,'Vertices',h.meshes{j}.vertices, ...
             'FaceColor',color,'EdgeColor','none','FaceLighting','gouraud','AmbientStrength',.42, ...
             'DiffuseStrength',.72,'SpecularStrength',.20,'SpecularExponent',18);
@@ -43,8 +52,8 @@ if nargin<7||isempty(h)
     h.fixture=gobjects(3,1);
     for j=1:3, h.fixture(j)=tube(ax,[0 0 .5],[.1 0 .5],.018,[.25 .30 .35]); end
     h.cup=tube(ax,[.1 0 .5],[.12 0 .5],m.cupRadius,[.10 .15 .19]);
-    light(ax,'Position',[-1 -1 2.5],'Color',[1 .94 .82]);
-    light(ax,'Position',[.5 1 .4],'Color',[.38 .43 .48]);
+    light(ax,'Position',[-1 -1 2.5],'Color',[1 .98 .95]);
+    light(ax,'Position',[.5 1 .4],'Color',[.34 .42 .52]);
     h.armShadow=patch(ax,'XData',NaN,'YData',NaN,'ZData',NaN,'FaceLighting','none', ...
         'FaceColor',c.ink,'FaceAlpha',.15,'EdgeColor','none','HitTest','off');
     h.boxes=gobjects(sc.cfg.count,1); h.labels=gobjects(sc.cfg.count,1);
@@ -54,8 +63,8 @@ if nargin<7||isempty(h)
     end
     h.axes=gobjects(3,1); colors=[.78 .22 .13;.12 .55 .31;.14 .39 .85];
     for j=1:3, h.axes(j)=plot3(ax,[0 0],[0 0],[0 0],'LineWidth',2,'Color',colors(j,:)); end
-    h.trace=plot3(ax,NaN,NaN,NaN,'-','Color',c.blue,'LineWidth',1.9);
-    h.fullPath=plot3(ax,NaN,NaN,NaN,':','Color',[.37 .52 .55],'LineWidth',1.1);
+    h.trace=plot3(ax,NaN,NaN,NaN,'-','Color',c.trace,'LineWidth',2.1);
+    h.fullPath=plot3(ax,NaN,NaN,NaN,':','Color',[.24 .42 .59],'LineWidth',1.1);
     h.tcp=plot3(ax,0,0,0,'o','MarkerSize',5,'MarkerFaceColor',[1 .65 .08],'MarkerEdgeColor',[.3 .24 .1]);
     xlabel(ax,'X / m'); ylabel(ax,'Y / m'); zlabel(ax,'Z / m');
     axis(ax,'equal'); xlim(ax,[-.6 1.55]); ylim(ax,[-1.35 .75]); zlim(ax,[0 1.80]);
@@ -101,7 +110,7 @@ function shadow(ax,xy,sz,z,alpha)
 v=[-1 -1;1 -1;1 1;-1 1].*sz/2+xy;
 v=[v;v+z*[.19 .19]];
 ix=convhull(v);
-patch(ax,v(ix,1),v(ix,2),.002*ones(size(ix)),[.19 .17 .15], ...
+patch(ax,v(ix,1),v(ix,2),.002*ones(size(ix)),[.11 .18 .24], ...
     'FaceAlpha',alpha,'FaceLighting','none','EdgeColor','none','HitTest','off');
 end
 

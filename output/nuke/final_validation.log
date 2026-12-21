@@ -1,0 +1,62 @@
+MATLAB R2025b | run_tests + RTB 9.10 | result tables
+
+Name                              Passed    Failed    Incomplete    Duration       Details
+    ________________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_abb_rack/testShelfHasThreeRealLevels'           }    true      false       false         0.47555    {1×1 struct}
+    {'test_abb_rack/testOriginalMeshAssets'                }    true      false       false        0.024806    {1×1 struct}
+    {'test_abb_rack/testRelocatedSimulationUsesLocalMeshes'}    true      false       false         0.16752    {1×1 struct}
+    {'test_abb_rack/testAgainstOriginalXacroFrames'        }    true      false       false         0.13866    {1×1 struct}
+    {'test_abb_rack/testUpperShelfIsAnObstacle'            }    true      false       false        0.044811    {1×1 struct}
+    {'test_abb_rack/testExtractBeforeChangingShelfHeight'  }    true      false       false          5.5017    {1×1 struct}
+    {'test_abb_rack/testSuctionDiskAtMinimumBoxHeight'     }    true      false       false          4.2528    {1×1 struct}
+    {'test_core/testRandomExactWristSingularities'         }    true      false       false         0.19981    {1×1 struct}
+    {'test_core/testKnownZeroPose'                         }    true      false       false        0.032242    {1×1 struct}
+    {'test_core/testCanonicalRPYAtPitchSingularity'        }    true      false       false         0.02047    {1×1 struct}
+    {'test_core/testAnalyticInverseRoundTrip'              }    true      false       false         0.04235    {1×1 struct}
+    {'test_core/testWristSingularities'                    }    true      false       false       0.0028965    {1×1 struct}
+    {'test_core/testUnreachableAndInvalidInput'            }    true      false       false         0.12711    {1×1 struct}
+    {'test_core/testJacobianAgainstPoseDifference'         }    true      false       false        0.016556    {1×1 struct}
+    {'test_core/testTimeLaws'                              }    true      false       false        0.053111    {1×1 struct}
+    {'test_core/testJointTrajectoryEndpoints'              }    true      false       false        0.026392    {1×1 struct}
+    {'test_export/testActualExport'                        }    true      false       false          18.899    {1×1 struct}
+    {'test_gui/testManualControlInvalidatesPlan'           }    true      false       false          3.8045    {1×1 struct}
+    {'test_gui/testLocalPanorama'                          }    true      false       false          1.8497    {1×1 struct}
+    {'test_gui/testPlanPlaybackResetAndClose'              }    true      false       false          14.186    {1×1 struct}
+    {'test_gui/testInvalidInputDoesNotLeaveStalePlan'      }    true      false       false          11.062    {1×1 struct}
+    {'test_gui/testManualReachRemainsVisible'              }    true      false       false          1.4472    {1×1 struct}
+    {'test_gui/testConfigInvalidatesComparison'            }    true      false       false          10.179    {1×1 struct}
+    {'test_gui/testCloseDuringPlanning'                    }    true      false       false          2.6746    {1×1 struct}
+    {'test_gui/testConsoleNavigation'                      }    true      false       false          1.2587    {1×1 struct}
+    {'test_task/testRoundedCornerGeometry'                 }    true      false       false        0.019952    {1×1 struct}
+    {'test_task/testInvalidScene'                          }    true      false       false         0.04636    {1×1 struct}
+    {'test_task/testSixBoxTask'                            }    true      false       false          6.0241    {1×1 struct}
+    {'test_task/testPayloadCollisionDetected'              }    true      false       false        0.010686    {1×1 struct}
+    {'test_task/testAlternativeLayouts'                    }    true      false       false          21.109    {1×1 struct}
+    {'test_task/testTCPPenetration'                        }    true      false       false         0.01719    {1×1 struct}
+    {'test_task/testSmallArcAcceleration'                  }    true      false       false          5.5171    {1×1 struct}
+
+SELF PASS 32
+
+Name                             Passed    Failed    Incomplete    Duration      Details
+    _____________________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_toolbox/testDHAgainstOriginalXacro'          }    true      false       false         1.0128    {1×1 struct}
+    {'test_toolbox/testForwardJacobianAndInverse'       }    true      false       false        0.68581    {1×1 struct}
+    {'test_toolbox/testToolboxQuintic'                  }    true      false       false        0.18999    {1×1 struct}
+    {'test_toolbox/testInvalidAndUnreachable'           }    true      false       false        0.32874    {1×1 struct}
+    {'test_toolbox/testWorkspaceMatches'                }    true      false       false       0.069373    {1×1 struct}
+    {'test_toolbox_layouts/testEightAndTwelveBoxLayouts'}    true      false       false         199.92    {1×1 struct}
+
+TOOLBOX LAYOUT PASS
+
+Name                              Passed    Failed    Incomplete    Duration      Details
+    _______________________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_toolbox_task/testFullTaskAndCrossCheck'        }    true      false       false        62.915     {1×1 struct}
+    {'test_toolbox_task/testGuiSwitchAndFailureRecovery'  }    true      false       false        89.195     {1×1 struct}
+    {'test_toolbox_ui_edges/testFailedSwitchKeepsSelfMode'}    true      false       false        4.6363     {1×1 struct}
+    {'test_toolbox_ui_edges/testCloseDuringBackendChange' }    true      false       false        1.3635     {1×1 struct}
+    {'test_toolbox_ui_edges/testCloseDuringVerification'  }    true      false       false        1.0714     {1×1 struct}
+
+TOOLBOX TASK PASS

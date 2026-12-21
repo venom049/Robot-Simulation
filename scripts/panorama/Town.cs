@@ -1,196 +1,291 @@
 using static System.MathF;
 using V = System.Numerics.Vector3;
-partial class Medina
+partial class Facility
 {
-    static void Tower(float x, float y, float h, float w)
+    // Profiles of revolution are rendered into the same wrapped shadow map as the buildings.
+    static void Shell(float r1, float r2, float z1, float z2, V color, int mat)
     {
-        Set(x, y, 0, -.14f);
-        Box(0, -w, 0, w, w, h, sand, 1);
-        Box(-8, -w - 8, h - 21, w + 16, w + 16, 25, limestone, 1);
-        Box(-9, -w - 9, h - 52, w + 18, w + 18, 8, timber);
-        for (float k = 0; k < w - 10; k += w / 7) Box(k, -39, h, 21, 39, 29, sand, 1);
-        for (int i = 0; i < 3; i++)
+        V a = P(r1, 0, z1), b = P(r2, 0, z2);
+        for (int i = 1; i <= 128; i++)
         {
-            Door(w * (.09f + .3f * i), w * .205f, w * .35f, h - w * .94f, false);
-            Box(w * (.12f + .3f * i), 1, h - w * 1.7f, 22, 3, 80, iron);
+            float t = i * PI / 64;
+            V u = P(r1 * Cos(t), r1 * Sin(t), z1), v = P(r2 * Cos(t), r2 * Sin(t), z2);
+            Quad(a, b, v, u, color * (mat == Cement ? 1 + Hash(i, 9) * .035f : 1), mat);
+            a = u; b = v;
         }
-        for (int i = 0; i < 9; i++) Box(i * w / 9, -8, h - 79, 8, 36, 8, timber, 2);
     }
-    static void House(float x, float y, float w, float h, float yaw, int type)
+    static void Tower(float x, float y, float height, float radius)
     {
-        Set(x, y, 0, yaw);
-        V stucco = type == 1 ? C(0xe3c69e) : type == 2 ? C(0xc89863) : Pick(0xe7dcc7, 0xf3ebd6, 0xd7b07e, 0xebcfaa);
-        Box(0, -316, 0, w, 316, h, stucco, 1);
-        Roof(w, h, type != 2);
-        Box(0, 0, 0, w, 5, 42, stucco * .76f, 1);
-        if (type == 1 || type == 2)
+        Set(x, y);
+        float Profile(float t) => radius * Sqrt(1 + 5.8f * (t - .704f) * (t - .704f));
+        V color = C(0xC1C7C7);
+        for (int i = 0; i < 32; i++)
         {
-            float dw = Min(283, w * .56f);
-            Door(w * .48f - dw * .5f, dw, 222);
-            if (w > 555) Mark(w * .81f, 172, 85);
-            for (float j = 38; j < w - 15; j += 38) Box(j, 2, 423, 15, 4, 31, timber * .68f);
-            Box(-10, 0, 468, w + 20, 24, 13, limestone, 1);
-            if (h > 623)
-            {
-                for (int i = 0; i < 4; i++) Door(w * (i + .32f) / 4, 65, 86, 503, false);
-            }
+            float t = i / 32f, u = (i + 1) / 32f;
+            Shell(Profile(t), Profile(u), height * t, height * u, color, Cement);
+            if (i % 3 == 2) Shell(Profile(u) + 1, Profile(u) + 1, height * u - 2, height * u, color * .79f, Cement);
         }
-        else if (type == 3)
+        float r = Profile(1);
+        Shell(r + 5, r + 5, height - 13, height + 3, grey, Cement);
+        Shell(r + 5, r - 9, height + 3, height + 3, white, Cement);
+        Shell(r - 9, r - 9, height - 89, height + 3, dark, Cement);
+        Shell(.1f, r - 9, height - 89, height - 89, dark, 0);
+        for (int i = 0; i < 18; i++)
         {
-            for (int j = 0; j < 2; j++)
-            {
-                float u = 45 + j * w * .47f;
-                Box(u, 0, 0, w * .39f, 9, 310, iron);
-                for (int i = 0; i < 30; i++) Box(u + 6, 9, 5 + i * 10, w * .39f - 12, 8, 8, blue * .91f);
-                for (int i = 0; i < 5; i++) Box(u + i * w * .078f, 1, 370, w * .071f, 13, 93, C(0x476272));
-            }
-            Box(0, 1, 315, w, 84, 14, C(0x888878));
-            Box(10, 1, 480, w - 20, 15, 17, white, 3);
+            float t = i * PI / 9;
+            var b = P(r * Cos(t), r * Sin(t), height);
+            Rod(b, b + ez * 10, 1.4f, dark);
         }
-        else
-        {
-            int n = (int)(w / 180); float span = w / n;
-            for (int j = 0; j < n; j++)
-            {
-                float cx = span * (j + .5f);
-                if (j == 0) Door(cx - 54, 108, 163);
-                else Window(cx - 45, 112, 90, 131, true, true);
-                if (h >= 482) Window(cx - 40, 339, 80, 110, Chance(.62f));
-                if (h > 743) Window(cx - 39, 595, 78, 115, true);
-            }
-            if (h >= 482) Balcony(22, 313, w * .49f);
-            Aircon(w - 107, 262);
-            if (h > 650) Box(1, 0, 528, w - 2, 14, 13, white, 1);
-            if (Chance(.85f))
-            {
-                float aw = w * .56f;
-                for (int j = 0; j < 20; j++)
-                {
-                    var a = P(w - aw + j * aw / 20, 0, 289); var m = ex * (aw / 20 + .3f); var d = ey * 86 - ez * 33;
-                    var col = j % 2 == 0 ? blue : limestone;
-                    Quad(a, a + m, a + d + m, a + d, col, 3); Quad(a + d, a + d + m, a + d + m - ez * 13, a + d - ez * 13, col, 3);
-                }
-            }
-        }
-        Rod(P(w - 15, 11, 0), P(w - 15, 11, h), 5, C(0x908675));
-        for (int i = 0; i < h; i += 116) Rod(P(w - 15, 11, i), P(w - 15, 11, i + 7), 7, iron);
-        if (type == 2) for (int j = 0; j < w - 20; j += 56) Box(j, -23, h + 29, 28, 29, 46, stucco, 1);
     }
-    static void Town()
+    static void Stack(float x, float y, float h)
     {
-        for (int x = 0; x < W; x += 370)
-        {
-            Set(x, -413, 0, R(-.36f, .36f)); float height = R(360, 750); if (x > 0 && x < 1450) height *= .30f;
-            var color = Pick(0xe6cb9d, 0xe8dec7, 0xbe895e);
-            Box(0, -200, 0, 420, 200, height, color, 1); Roof(420, height, Chance(.32f));
-            for (int j = 0; j < 5; j++) Box(36 + j * 77, 0, height - 154, 31, 8, 81, iron);
-        }
-        Tower(1512, -337, 947, 273); Tower(4570, -332, 894, 259); Tower(7260, -293, 815, 271);
-        House(-80, 81, 680, 580, .12f, 2);
-        House(658, -175, 385, 289, -.19f, 0);
-        House(1250, -58, 420, 503, .27f, 1);
-        House(1800, 258, 550, 790, -.33f, 0);
-        House(2402, 113, 702, 556, .15f, 3);
-        House(3240, 200, 620, 709, -.35f, 1);
-        House(3893, -158, 360, 808, .27f, 0);
-        House(4385, 20, 705, 525, .21f, 2);
-        House(5222, 110, 460, 550, -.21f, 0);
-        House(5764, 74, 720, 780, .15f, 0);
-        House(6461, 193, 565, 551, -.24f, 3);
-        House(7106, -52, 496, 666, .05f, 2);
-        House(7658, -25, 373, 557, -.17f, 0);
-        Set();
-        float[] pos = { -66, 1930, 3520, 6040, 7650, W - 66 }, heightAt = { 964, 828, 948, 884, 860, 964 };
-        for (int j = 0; j < 5; j++)
-        {
-            float x = pos[j], h = heightAt[j];
-            Rod(P(x, 295, -60), P(x, 295, h), 11, timber, 12, 8);
-            for (int k = 0; k < 2; k++)
-            {
-                var a = P(x, 295, h - 61 * k - 30); Rod(a - ex * 66, a + ex * 66, 5, timber);
-                for (int i = -1; i <= 1; i += 2) Rod(a + ex * i * 49, a + ex * i * 49 + ez * 18, 5, iron);
-                Wire(a + ex * 49 + ez * 16, P(pos[j + 1] - 49, 295, heightAt[j + 1] - 61 * k - 14), Min((pos[j + 1] - x) * .14f, 165f) + k * 12, 1.48f);
-            }
-        }
+        Set(x, y);
+        Shell(41, 23, 0, h, white, Cement);
+        for (int i = 0; i < 3; i++) Shell(24 + i * 1.1f, 24 + i * 1.1f, h - 47 - 62 * i, h - 20 - 62 * i, red, Panel);
+        Shell(26, 26, h - 8, h + 3, dark, Steel);
+        Shell(.1f, 26, h + 3, h + 3, dark, Steel);
     }
     static void Distance()
     {
-        for (int j = 0; j < 3; j++)
+        Tower(1140, -618, 756, 111); Tower(738, -210, 924, 148);
+        Tower(3580, -560, 811, 130); Tower(4060, -275, 939, 149);
+        Tower(6760, -407, 882, 138); Tower(7160, -190, 750, 102);
+        foreach (int x in new[] { 1622, 1690, 3112, 5085, 5144, 7520 }) Stack(x, -405, R(682, 850));
+        for (int j = 0; j < 2; j++)
         {
-            for (float x = 0; x < W;)
+            for (float x = -87; x < W - 87;)
             {
-                float w = R(110, 310), h = R(350, 592) - j * 46;
-                Set(x, -460 + j * 204, 0, R(-.32f, .32f));
-                var c = Pick(0xc4a583, 0xede4cf, 0xe3c390, 0xb9ada1);
-                Box(0, -135, 0, w, 135, h, c, 1); Box(-8, -140, h - 10, w + 16, 155, 12, c, 1);
-                if (Chance(.42f)) Box(12, -91, h, w * .43f, 77, 47, c, 1);
-                for (float i = 20; i < w - 30; i += 50) for (int l = 1; l <= 2; l++) Box(i, 0, h - l * 80, 17, 5, 39, iron);
-                x += w + R(-22, 42);
-            }
-        }
-        foreach (int x in new[] { 720, 3012, 5470, 6960 }) Tower(x, -347, R(690, 815), 120);
-    }
-    static void Palm(float x, float y, float h, float r)
-    {
-        Set(x, y); V Trunk(float t) => P(65 * Sin(t * 2.6f), 0, h * t);
-        for (int i = 0; i < 68; i++)
-            Rod(Trunk(i / 68f), Trunk((i + 1) / 68f), R(21, 25), Pick(0x77522f, 0x937650, 0x997444), 11, 19);
-        var root = Trunk(1);
-        for (int j = 0; j < 31; j++)
-        {
-            float a = j * 2.4f, ang = R(.08f, 1.25f);
-            var b = ex * Cos(a) + ey * Sin(a); var o = ex * Sin(a) - ey * Cos(a);
-            var length = r * R(.76f, 1.2f);
-            V Leaf(float t) => root + length * (b * (Cos(ang) * t) + ez * (t * Sin(ang) + .36f * t - .82f * t * t));
-            var green = Pick(0x707342, 0x697449, 0x9b9549, 0x496044, 0x87904b);
-            for (int n = 1; n <= 57; n++)
-            {
-                float u = n / 57f; V p = Leaf(u), q = Leaf(u - .018f); Rod(p, q, 2.4f - u * 2, green);
-                if (n < 7) continue;
-                for (int s = -1; s <= 1; s += 2)
+                float w = R(140, 423), h = R(195, 485);
+                Set(x, j * 310 - 363, 0, R(-.17f, .19f));
+                Box(0, -150, 0, w, 150, h, Pick(0xB7C7D2, 0xDFE6E7, 0xA0BDCE), Panel);
+                Box(0, 0, h - 46, w, 4, 32, enamel);
+                Box(-4, -155, h, w + 8, 165, 6, white);
+                Windows(14, h - 110, w - 28, 39, (int)(w / 41));
+                for (int k = 0; k < 3; k++)
                 {
-                    float v = R(.57f, 1.08f) * Sin(PI * u) * length * .31f;
-                    var tip = p + (o * s * .56f + b * .48f - ez * R(.35f, 1.02f)) * v;
-                    var m = (q + tip) * .5f + ez * v * .26f;
-                    var color = green * R(.83f, 1.24f);
-                    Quad(p, q, m, m + p - q, color, 3); Face(m, m + p - q, tip, color, 3);
+                    float u = R(5, w - 59);
+                    Box(u, -84, h, 54, 77, 31, zinc, Steel);
+                    Vent(u + 4, -4, h + 8, 47, 21);
                 }
+                if (Chance(.36f)) Rod(P(44, -25, h), P(44, -25, h + 107), 2, grey);
+                x += w + R(3, 90);
             }
         }
     }
-    static void Crate(float x, float y, float z, float w, float angle)
+    static void Tank(float x, float y, float r, float h)
     {
-        Set(x, y, z, angle);
-        Box(0, -w, 0, w, w, w, timber, 2);
-        for (int i = 0; i < 8; i++) Box(w * i / 8, 0, 0, w / 8 - 2, 5, w, timber * R(.97f, 1.33f), 2);
-        foreach (float k in new[] { 0, w - 14 })
+        Set(x, y);
+        Shell(r, r, 0, h, chrome, Steel);
+        for (int i = 1; i <= 8; i++)
         {
-            Box(k, 5, 0, 14, 6, w, limestone * .76f, 2); Box(0, 4, k, w, 6, 14, limestone * .76f, 2);
-            Box(-5, -w, k, w + 10, w, 14, timber * 1.25f, 2);
+            float t = (i - 1) * PI / 16, u = i * PI / 16;
+            Shell(r * Cos(t), r * Cos(u), h + r * .4f * Sin(t), h + r * .4f * Sin(u), white, Steel);
         }
-        var a = P(12, 11, 9); var d = ex * (w - 25) + ez * (w - 27);
-        Quad(a, a + ez * 15, a + d, a + d - ez * 15, timber * 1.3f, 2);
+        for (float z = 21; z < h; z += 102) Shell(r + 2, r + 2, z, z + 3, zinc, Steel);
+        Shell(r + 3, r + 3, h - 106, h - 36, enamel, Panel);
+        Shell(r + 3, r + 3, h - 123, h - 113, navy, Panel);
+        Shell(r + 6, r + 6, h - 6, h + 5, grey, Steel);
+        Shell(r + 4, r + 4, 0, 58, grey, Cement);
+        Shell(22, 22, h + r * .38f, h + r * .38f + 19, dark, Steel);
+        Shell(0, 27, h + r * .38f + 19, h + r * .38f + 19, zinc, Steel);
+        for (int j = 0; j < 32; j++)
+        {
+            float t = j * PI / 16, u = t + PI / 16;
+            V a = P(r * Cos(t), r * Sin(t), h), b = P(r * Cos(u), r * Sin(u), h);
+            Rod(a, a + ez * 45, 2.4f, yellow);
+            foreach (int z in new[] { 22, 45 }) Rod(a + ez * z, b + ez * z, 2, yellow);
+        }
+        Ladder(-22, r + 17, 28, h);
+        Pipe(9, chrome, P(r * .55f, r * .88f, 0), P(r * .55f, r * .88f, h + 53), P(r * .22f, 0, h + 53), P(r * .22f, 0, h));
+        for (int i = 0; i < 4; i++) Box(r * .55f - 3, r * .73f, 118 + i * h / 5, 7, r * .2f, 7, navy);
+    }
+    static void Hall(float x, float y, float w, float h, float yaw, int number, bool open = false)
+    {
+        Set(x, y, 0, yaw);
+        float depth = 410, band = h * .68f;
+        Box(0, -depth, 0, w, depth, h, white, Panel);
+        Box(0, -depth, 0, w, depth + 8, 109, grey, Cement);
+        Box(-3, -depth, band - 46, w + 6, depth + 9, 98, enamel, Panel);
+        Box(-3, -depth, band - 70, w + 6, depth + 9, 12, navy);
+        for (float u = 0; u < w; u += 15)
+        {
+            Box(u, 0, 110, 3, 5, band - 158, white, Panel);
+            Box(u, 0, band + 52, 3, 5, h - band - 52, white, Panel);
+            Box(u, 8, band - 45, 3, 5, 95, enamel, Panel);
+        }
+        for (float k = -depth; k < 0; k += 15) foreach (float u in new[] { -3f, w }) Box(u, k, 107, 3, 4, h - 107, chrome);
+        Box(-10, -depth - 10, h - 10, w + 20, depth + 24, 12, navy);
+        Box(-7, -depth, h, w + 14, depth + 13, 5, zinc);
+        Windows(33, h - 116, w - 70, 76, (int)(w / 56));
+        float dw = Min(w * .47f, 307), dh = Min(268, band - 112);
+        Dock(55, dw, dh, open);
+        if (w > 668)
+        {
+            Dock(w - dw - 63, dw, dh, false);
+        }
+        else
+        {
+            Vent(w * .66f, 8, dh * .54f, w * .235f, dh * .39f);
+            Box(w * .68f, 8, 0, 69, 13, dh * .47f, navy);
+            Box(w * .68f + 6, 21, dh * .23f, 56, 3, dh * .20f, zinc, Glass);
+        }
+        Sign(number, 48, 16, band - 32, 67);
+        foreach (float u in new[] { 18f, w - 23 })
+        {
+            Pipe(5, zinc, P(u, 21, 0), P(u, 21, h - 11), P(u, -8, h - 11));
+            for (int i = 1; i < 6; i++) Box(u - 8, 9, i * h / 6, 16, 18, 4, dark);
+        }
+        for (float u = 55; u < w - 136; u += 288)
+        {
+            Box(u, -210, h, 128, 111, 64, chrome, Panel);
+            Vent(u + 9, -100, h + 12, 109, 40);
+            Rod(P(u + 57, -133, h + 62), P(u + 57, -133, h + 73), 34, zinc, 32);
+            Box(u + 149, -182, h, 55, 72, 43, zinc);
+        }
+        Rail(w * .55f, -12, h + 2, w * .43f, 39);
+        if (number % 2 == 1) Ladder(w - 85, 30, 30, h);
+        else Pipe(4, red, P(dw + 95, 30, 0), P(dw + 95, 30, dh + 75), P(w - 36, 30, dh + 75), P(w - 36, 30, 0));
+    }
+    static void Gantry(float x, float y, float z, float w, float yaw)
+    {
+        Set(x, y, 0, yaw);
+        int n = (int)Ceiling(w / 143); float step = w / n;
+        for (int i = 0; i <= n; i++)
+        {
+            float u = i * step;
+            if (i % 3 == 0 || i == n)
+            {
+                Beam(P(u, 0, 0), P(u, 0, z + 18), 21, navy);
+                Box(u - 24, -26, 0, 48, 50, 60, grey, Cement);
+                if (i > 0) Beam(P(u, 0, z - 100), P(u - 98, 0, z), 16, navy);
+                if (i < n) Beam(P(u, 0, z - 100), P(u + 98, 0, z), 16, navy);
+            }
+            if (i < n)
+            {
+                Beam(P(u, 1, z + 12), P(u + step, 1, z + 101), 11, enamel);
+                Beam(P(u + step, 2, z + 12), P(u, 2, z + 101), 11, enamel);
+            }
+            Box(u - 5, -25, z, 10, 54, 119, navy);
+        }
+        foreach (int t in new[] { 0, 108 }) Box(-12, -51, z + t, w + 24, 101, 14, navy);
+        for (int i = 0; i < 3; i++)
+        {
+            V p = P(0, 42, z + 23 + 31 * i);
+            Rod(p, p + w * ex, 13, i == 0 ? enamel : chrome, 24);
+            for (float j = 17; j < w; j += 218) Rod(p + j * ex, p + (j + 6) * ex, 16, zinc, 16);
+        }
+        Rail(0, 43, z + 121, w, 49);
+        // Turn both ends into vertical risers on the same parallax plane.
+        foreach (int side in new[] { -1, 1 })
+        {
+            float u = side < 0 ? 0 : w;
+            for (int i = 0; i < 3; i++)
+            {
+                float d = u + side * (32 + i * 36);
+                Pipe(13, i == 0 ? enamel : chrome, P(u, 42, z + 23 + 31 * i), P(d, 42, z + 23 + 31 * i), P(d, 42, 15));
+                Box(d - 20, 19, 3, 40, 46, 51, grey, Cement);
+            }
+            for (float a = 85; a < z - 20; a += 154) Box(u - (side < 0 ? 122 : 0), 22, a, 123, 44, 8, navy, Steel);
+        }
+    }
+    static void Town()
+    {
+        Hall(-334, -208, 620, 598, .17f, 9);
+        Tank(280, 18, 193, 673);
+        Hall(549, -277, 548, 443, -.25f, 3);
+        Hall(1161, -431, 734, 531, .19f, 12, true);
+        Gantry(528, 28, 193, 1292, .025f);
+        Hall(1928, 83, 792, 730, -.28f, 7, true);
+        Hall(2732, -180, 592, 609, .23f, 8);
+        Tank(3520, -44, 154, 588);
+        Gantry(3215, 93, 370, 992, -.12f);
+        Tank(3927, -180, 225, 485);
+        Hall(4215, 75, 982, 764, -.13f, 14);
+        Hall(5148, -154, 547, 583, .11f, 15);
+        Tank(5902, -178, 175, 760);
+        Tank(6300, -202, 207, 695);
+        Gantry(5572, 42, 346, 1236, .16f);
+        Hall(6650, -122, 665, 558, .08f, 2, true);
+        Hall(7338, -196, 520, 666, -.22f, 5);
+    }
+    static void Container(float x, float y, float yaw)
+    {
+        Set(x, y, 0, yaw); V paint = Pick(0x587890, 0x436582, 0x758895);
+        Box(0, -102, 0, 298, 102, 131, paint, Panel);
+        for (float i = 3; i < 295; i += 13) Box(i, 0, 2, 6, 4, 126, paint, Panel);
+        foreach (int t in new[] { 1, 124 }) Box(-3, -103, t, 304, 110, 8, paint * .84f);
+        for (int i = 0; i < 3; i++) Box(214, 5, 109 - 7 * i, 43 - i * 9, 1, 3, white);
+    }
+    static void Pallets(float x, float y)
+    {
+        Set(x, y, 0, .19f);
+        for (int i = 0; i < 5; i++)
+        {
+            Box(0, -89, 26 * i, 127, 89, 6, C(0xA78862));
+            for (int j = 0; j < 3; j++) Box(54 * j, -86, 26 * i + 6, 16, 83, 12, C(0x906F50));
+            Box(0, -89, 26 * i + 18, 127, 89, 8, C(0xC5AE86));
+        }
     }
     static void Near()
     {
-        Set(); Box(0, 0, -165, W, 38, 243, limestone, 1);
-        for (float x = 0; x < W; x += 256)
+        Set(); Box(0, -65, -260, W, 68, 302, grey, Cement);
+        for (float x = 0; x < W; x += 256) Box(x, -64, 42, 254, 89, 12, chrome, Cement);
+        foreach (int x in new[] { -84, 2025, 3165, 4800, 5980, 7552 })
         {
-            Box(x, 4, 65, 255, 46, 12, limestone * .9f, 1);
+            Set(x, 117, 0, -.05f);
+            Box(0, -55, 0, 476, 56, 115, zinc, Cement);
+            Box(-5, -58, 115, 486, 61, 9, dark);
+            Rail(0, -12, 124, 472, 72);
+            Bumper(8, 3, 79, 145);
+            for (int i = 0; i < 3; i++) Box(215 + 78 * i, 1, 18, 4, 2, 93, grey);
         }
-        foreach (int x in new[] { 255, 2175, 4500, 6340 })
+        foreach (int x in new[] { -299, 2560, 5500 })
         {
-            Set(x, 36, 0, .08f);
-            Box(0, -29, 0, 463, 29, 147, sand, 1); Box(-3, -45, 147, 469, 54, 16, white);
-            Crate(x + 125, 226, 0, 135, .24f); Crate(x + 3, 265, 0, 119, -.1f);
-            Crate(x + 84, 234, 134, 106, .08f);
+            Set(x, 132);
+            for (int i = 0; i < 3; i++)
+            {
+                float u = 448 - i * 48;
+                Pipe(17, chrome, P(i * 48, 15, 23), P(i * 48, 15, 377 + i * 52), P(u, 15, 377 + i * 52), P(u, 15, 19));
+            }
+            Box(305, -6, 0, 11, 32, 565, navy);
+            for (int t = 0; t < 4; t++) Box(278, -19, 16 + 83 * t, 187, 65, 9, dark);
         }
-        Palm(88, 82, 794, 297); Palm(2160, 112, 664, 272); Palm(3350, 63, 855, 285); Palm(5280, 0, 653, 320); Palm(7310, 12, 742, 270);
+        // A covered service bay looking out through a pair of steel portal frames.
+        Set(3730, 210, 0, -.094f);
+        for (int i = 0; i < 2; i++)
+        {
+            float u = i * 858;
+            Beam(P(u, 0, 0), P(u, 0, 1088), 49, navy);
+            Beam(P(u, 0, 810), P(u + (i == 0 ? 164 : -164), 0, 972), 28, navy);
+            Box(u - 34, -38, 0, 68, 76, 114, grey, Cement);
+            Bumper(u - 34, 35, 108, 68);
+            for (int j = 0; j < 5; j++) Box(u - 25, 20, 188 + 143 * j, 50, 11, 6, zinc, Steel);
+        }
+        Box(-38, -278, 1043, 940, 340, 50, navy);
+        foreach (int z in new[] { 962, 1040 }) Beam(P(-25, 0, z), P(880, 0, z), 25, enamel);
+        for (int i = 0; i < 10; i++)
+        {
+            Beam(P(i * 85, 0, 965), P(i * 85 + 43, 0, 1040), 12, zinc);
+            Beam(P(i * 85 + 43, 0, 1040), P(i * 85 + 85, 0, 965), 12, zinc);
+        }
+        for (int j = 0; j < 3; j++)
+        {
+            float u = 105 + j * 271;
+            Rod(P(u, 0, 966), P(u, 0, 904), 3, dark);
+            Box(u - 70, -20, 888, 140, 41, 16, grey);
+            Box(u - 66, -20, 882, 132, 42, 7, white);
+        }
+        Gantry(2920, 207, 558, 681, .06f);
+        Gantry(4828, 233, 490, 638, -.11f);
+        Gantry(7080, 91, 518, 650, .12f);
+        Container(433, 87, -.16f); Container(1823, 88, -.13f); Container(3548, 33, .14f);
+        Container(5309, 50, .09f); Container(6902, 177, -.25f);
+        foreach (int x in new[] { 269, 2076, 3748, 5877, 7324 }) Pallets(x, 299);
     }
     static void Main(string[] args)
     {
         bool master = args.Contains("--master");
-        string folder = master ? "tmp/panorama-masters" : "assets/environment";
+        string folder = master ? "tmp/nuke-masters" : "assets/environment";
         Directory.CreateDirectory(folder);
         for (int i = 1; i <= 4; i++)
         {

@@ -3,10 +3,10 @@ using V = System.Numerics.Vector3;
 using System.IO.Compression;
 using System.Buffers.Binary;
 // Offline orthographic rendering. Both the depth and the shadow map wrap in X.
-partial class Medina
+partial class Facility
 {
     const int W = 8192, H = 1536, D = 2400;
-    const float Ground = 1180;
+    const float Ground = 1150;
     static float[] depth = new float[W * H], shadow = new float[W * D];
     static V[] albedo = new V[W * H];
     static byte[] kind = new byte[W * H];
@@ -32,6 +32,10 @@ partial class Medina
         var n = V.Normalize(V.Cross(b - a, c - a)); if (float.IsNaN(n.X)) return;
         if (n.Y + .12f * n.Z < 0) n = -n;
         float bright = Math.Max(0, V.Dot(n, new V(-.47f, .52f, .71f)));
+        // The half-vector produces a narrow highlight on curved steel, broader on painted panels.
+        float gloss = Math.Max(0, V.Dot(n, new V(-.263f, .851f, .454f)));
+        if (mat == Steel) color = color * (.97f + .085f * n.Z) + new V(94 * Pow(gloss, 26));
+        if (mat == Panel) color += new V(14 * Pow(gloss, 10));
         Raster(cam(a), cam(b), cam(c), false, bright, color, (byte)mat);
         Raster(sun(a), sun(b), sun(c), true, 0, color, 0);
     }
@@ -79,50 +83,53 @@ partial class Medina
         int material = kind[i];
         float f = N(x, y, 128) * .39f + N(x, y, 32) * .22f + N(x, y, 8) * .17f + N(x, y, 4) * .11f + N(x, y, 2) * .06f + h * .05f;
         float stain = N(x, y * .22f, 16);
-        if (material == 1)
+        // Fine material grain and downward rain tracks are periodic in world X.
+        float dirt = Sat(1 - z / 120);
+        switch (material)
         {
-            float weather = Sat((.34f - f + .104f * (1 - ao) + .04f * noise) * 45f);
-            float rock = N(x, y, 16); float wear = Sat((.28f - f + .03f * noise) * 35f);
-            float joint = (y + rock * 4) % 19 < 1.4f || (x + 22 * (int)(y / 19) + rock * 4) % 46 < 1.8f ? .74f : 1;
-            a = V.Lerp(a, new V(181, 148, 111) * (.86f + .28f * rock), weather * .82f);
-            a = V.Lerp(a, new V(159, 116, 81) * joint * (.88f + Hash((x / 42) & 127, y / 17) * .3f), wear);
-            a *= .79f + f * .36f + noise * .139f + stain * .08f;
-            a *= 1 - .27f * Sat(1 - z / 160) * (.7f + f);
-            if (Abs(rock - .46f) < .017f && stain < .22f) a *= .72f;
+            case Cement:
+                a *= .86f + f * .25f + noise * .15f - .16f * dirt + .075f * (stain - .5f);
+                if ((int)z % 62 == 0) a *= .89f;
+                if (stain < .32f) a *= 1 - (.32f - stain) * .6f;
+                break;
+            case Panel:
+                a *= .947f + .1f * f + noise * .036f - .16f * dirt - .11f * Sat((.32f - stain) * 6);
+                break;
+            case Steel:
+                a *= .945f + .10f * f + noise * .054f + (N(x, y * .1f, 4) - .5f) * .10f;
+                break;
+            case Glass:
+                a = V.Lerp(a, C(0xB2D3EF), .52f * Sat(z / 780f) + stain * .15f);
+                a *= .93f + .12f * f + .07f * noise;
+                break;
+            default:
+                a *= .938f + .12f * f + noise * .05f;
+                break;
         }
-        else if (material == 2)
-        {
-            a *= .63f + .36f * N(x, y * .08f, 4) + f * .34f + .13f * noise;
-            a = V.Lerp(a, C(0xCAB499), Sat((.335f - f + noise * .055f) * 18) * .67f);
-        }
-        else if (material == 3)
-        {
-            a *= .75f + .46f * f + .24f * noise;
-        }
-        else a *= .90f + f * .2f + .08f * noise;
-        float haze = layer == 2 ? .54f : layer == 3 ? .10f : .055f;
-        var rgb = a * (new V(.54f, .585f, .66f) + new V(.84f, .741f, .60f) * sunlight) * ao;
-        rgb += new V(13, 13, 14) * (1 - sunlight);
-        return V.Lerp(rgb, new V(240, 221, 196), haze + Sat(-d / 1450) * .48f);
+        float haze = layer == 2 ? .29f : layer == 3 ? .047f : .018f;
+        var rgb = a * (new V(.51f, .585f, .67f) + new V(.88f, .79f, .68f) * sunlight) * ao;
+        rgb += new V(8, 11, 15) * (1 - sunlight);
+        return V.Lerp(rgb, new V(199, 220, 239), haze + Sat(-d / 1470) * .32f);
     }
     static V sky(int x, int y)
     {
-        float f = Sat(y / 837f);
-        float cloud = N(x, y * 2, 256) * .55f + N(x, y * 3, 128) * .26f + N(x, y * 4, 64) * .13f + N(x, y * 4, 32) * .06f;
-        var rgb = V.Lerp(new V(100, 159, 198), new V(251, 235, 206), Pow(f, .88f));
-        return V.Lerp(rgb, new V(255, 251, 242), Sat((cloud - .55f) * 4) * .45f) + new V((Hash(x, y) - .5f) * 2);
+        float f = Sat(y / 901f);
+        float cloud = N(x, y * 2, 256) * .49f + N(x, y * 3, 128) * .28f + N(x, y * 4, 64) * .13f + N(x, y * 5, 32) * .07f + N(x, y * 5, 8) * .03f;
+        var rgb = V.Lerp(C(0x72ABD7), C(0xE9F2F7), Pow(f, .85f));
+        return V.Lerp(rgb, C(0xFAFCFF), Sat((cloud - .562f) * 5) * .65f) + new V((Hash(x, y) - .5f) * 1.4f);
     }
     static V Ridge(int x, int y)
     {
-        float line = 415 + N(x, 1, 1024) * 220 + N(x, 100, 256) * 132 + N(x, 350, 64) * 49 + N(x, 3, 8) * 17;
+        float line = 743 + N(x, 1, 512) * 68 + N(x, 100, 64) * 43 + N(x, 3, 8) * 24;
         if (y < line) return V.Zero;
-        var a = new V(203, 183, 160) * (1 + (N(x, y, 64) - .5f) * .17f);
-        return V.Lerp(a, C(0xEAD8BC), Sat((y - line) / 190) * .77f);
+        return V.Lerp(C(0x93A9A7), C(0xD4E0E6), Sat((y - line) / 130) * .72f + Hash(x, y) * .20f);
     }
     static byte U(float v) => (byte)Math.Clamp((int)(v + .5f), 0, 255);
     static void Export(int layer, string name, string folder, int scale)
     {
         Console.WriteLine(name);
+        // Cut the facade inside a flat panel, clear of the loading door jamb.
+        int cut = layer == 3 ? 16 : 0;
         byte[] raw = new byte[H * (W * 4 + 1)];
         Parallel.For(0, H, y =>
         {
@@ -134,7 +141,7 @@ partial class Medina
                 else if (layer == 2) c = Ridge(x, y);
                 else continue;
                 if (c == V.Zero) continue;
-                int p = i * 4 + y + 1;
+                int p = (y * W + ((x - cut) & (W - 1))) * 4 + y + 1;
                 raw[p] = U(c.X); raw[p + 1] = U(c.Y); raw[p + 2] = U(c.Z); raw[p + 3] = 255;
             }
         });

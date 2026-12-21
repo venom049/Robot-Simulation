@@ -1,6 +1,6 @@
 using static System.MathF;
 using V = System.Numerics.Vector3;
-partial class Medina
+partial class Facility
 {
     static V origin, ex = V.UnitX, ey = V.UnitY;
     static readonly V ez = V.UnitZ;
@@ -16,7 +16,7 @@ partial class Medina
         Quad(a, a + j, a + j + k, a + k, c, m); Quad(a + i, a + i + k, a + i + j + k, a + i + j, c, m);
         Quad(a + k, a + i + k, a + i + j + k, a + j + k, c, m);
     }
-    static void Rod(V a, V b, float r, V c, int sides = 7, float end = 0)
+    static void Rod(V a, V b, float r, V c, int sides = 9, float end = 0, int mat = Steel)
     {
         if (end == 0) end = r;
         var n = V.Normalize(b - a);
@@ -24,130 +24,148 @@ partial class Medina
         for (int j = 1; j <= sides; j++)
         {
             float phi = 2 * PI * j / sides; var s = u * Cos(phi) + v * Sin(phi);
-            Quad(a + t * r, b + t * end, b + s * end, a + s * r, c, 3); Face(b, b + t * end, b + s * end, c); t = s;
+            Quad(a + t * r, b + t * end, b + s * end, a + s * r, c, mat); Face(b, b + t * end, b + s * end, c); t = s;
         }
     }
-    static void Wire(V a, V b, float sag, float r)
+
+    const int Cement = 1, Panel = 2, Steel = 3, Glass = 4;
+    static readonly V white = C(0xEBEFF0), zinc = C(0xADBCC5), chrome = C(0xD8DFE3), navy = C(0x1C4364),
+        enamel = C(0x336F9C), yellow = C(0xF4BD25), dark = C(0x283844), grey = C(0x9EAAAF), red = C(0xAD4836);
+
+    static void Rail(float x, float y, float z, float w, float h = 56)
     {
-        var p = a;
-        for (int i = 1; i <= 40; i++)
+        int n = (int)Ceiling(w / 75);
+        for (int j = 0; j <= n; j++)
         {
-            float t = i / 40f; var q = V.Lerp(a, b, t) - ez * 4 * sag * t * (1 - t);
-            Rod(p, q, r, C(0x493f35), 5); p = q;
+            float u = x + w * j / n;
+            Rod(P(u, y, z), P(u, y, z + h), 2.8f, yellow);
+            Box(u - 5, y - 3, z - 3, 10, 6, 8, dark);
+        }
+        foreach (float t in new[] { .47f, 1f }) Rod(P(x, y, z + h * t), P(x + w, y, z + h * t), 2.7f, yellow);
+        Box(x, y - 2, z, w, 4, 7, yellow);
+    }
+    static void Ladder(float x, float y, float z, float h)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            float u = x + j * 34;
+            Rod(P(u, y, z), P(u, y, z + h), 2.7f, chrome);
+            for (float t = z + 18; t < z + h; t += 126) Rod(P(u, y - 22, t), P(u, y, t), 2.5f, dark);
+        }
+        for (float t = z + 5; t < z + h; t += 15) Rod(P(x, y, t), P(x + 34, y, t), 1.65f, zinc);
+    }
+    static void Beam(V a, V b, float width, V color)
+    {
+        var side = V.Normalize(V.Cross(b - a, ey)) * width / 2;
+        var top = ey * (width * .51f);
+        Quad(a - side, b - side, b + side, a + side, color * .74f);
+        foreach (int sign in new[] { -1, 1 })
+        {
+            V v = sign * side;
+            Quad(a + v - top, b + v - top, b + v + top, a + v + top, color);
+            Quad(a + v + top, b + v + top, b + .78f * v + top, a + .78f * v + top, color);
         }
     }
-    static V sand = C(0xD3A672), limestone = C(0xecd7b3), iron = C(0x3c4549), white = C(0xf1e9d5), blue = C(0x47778b), timber = C(0x926d48);
-    static void Door(float x, float w, float h, float z = 0, bool large = true)
+    // A route of straight pipe runs with rounded elbows and collars at the joints.
+    static void Pipe(float r, V col, params V[] p)
     {
-        float r = w / 2; float t = r * .19f; float k = x + r;
-        V paint = large ? Pick(0x417084, 0x37677B, 0x597C86) : iron;
-        V arch(float a, float rr, float d) => P(k + Cos(a) * rr, d, z + h + rr * Sin(a));
-        int count = large ? 19 : 13;
+        var a = p[0];
+        for (int i = 1; i < p.Length; i++)
+        {
+            var b = p[i]; var axis = V.Normalize(b - a);
+            float bend = i + 1 == p.Length ? 0 : Min(2 * r, Min((p[i + 1] - b).Length(), (b - a).Length()) * .39f);
+            V c = b - axis * bend;
+            Rod(a, c, r, col, 28);
+            if ((c - a).Length() > r * 3)
+            {
+                V joint = V.Lerp(a, c, .33f);
+                Rod(joint - axis * 3, joint + axis * 3, r + 3, dark, 24);
+                Rod(joint - axis * 2, joint + axis * 2, r + 3.7f, zinc, 24);
+            }
+            if (bend > 0)
+            {
+                var next = V.Normalize(p[i + 1] - b);
+                var center = c + next * bend;
+                for (int j = 1; j <= 12; j++)
+                {
+                    float t = PI * j / 24;
+                    V e = center + bend * (Sin(t) * axis - Cos(t) * next);
+                    Rod(c - V.Normalize(e - c) * r * .09f, e, r, col, 24);
+                    c = e;
+                }
+            }
+            a = c;
+        }
+    }
+    static void Vent(float x, float y, float z, float w, float h)
+    {
+        Box(x - 4, y - 5, z - 4, w + 8, 10, h + 8, zinc, Steel);
+        Box(x, y + 4, z, w, 2, h, dark);
+        for (float t = 5; t < h; t += 7) Box(x, y + 6, z + t, w, 6, 2.7f, grey, Steel);
+        for (float t = 72; t < w; t += 72) Box(x + t, y + 6, z, 3, 7, h, zinc);
+    }
+    static void Windows(float x, float z, float w, float h, int count)
+    {
+        float step = w / count;
+        Box(x - 5, 2, z - 6, w + 10, 13, h + 11, dark);
         for (int i = 0; i < count; i++)
         {
-            float a = i * PI / count, b = (i + 1) * PI / count;
-            Face(P(k, 2, h + z - 1), arch(a, r, 2), arch(b, r, 2), iron);
-            var stone = limestone * R(.82f, 1.02f);
-            Quad(arch(a, r, 27), arch(a, r + t, 27), arch(b - .005f, r + t, 27), arch(b - .005f, r, 27), stone, 1);
-            Quad(arch(a, r, 27), arch(a, r, 2), arch(b, r, 2), arch(b, r, 27), stone * .76f, 3);
-            Quad(arch(a, r + t, 27), arch(a, r + t, 0), arch(b, r + t, 0), arch(b, r + t, 27), stone, 1);
+            float u = x + i * step;
+            V baseCol = Pick(0x40637A, 0x2B4C65, 0x4B6375, 0x456276);
+            Box(u, 12, z, step - 4, 4, h, baseCol, Glass);
+            Box(u - .5f, 15, z, 3, 4, h, zinc);
+            Box(u + 3, 16, z + h * .64f, step - 7, 3, 2.7f, grey);
+            if (i % 3 == 0) Box(u + 4, 16, z + h * .56f, step * .42f, 1, 3, chrome);
         }
-        for (int j = 0; j < 2; j++)
+        Box(x - 8, 3, z - 9, w + 16, 25, 4, chrome);
+        Box(x - 7, 3, z + h + 4, w + 14, 21, 5, white);
+    }
+    // Stencilled two-digit loading-bay numbers.
+    static void Sign(int number, float x, float y, float z, float h)
+    {
+        int[] mask = { 63, 6, 91, 79, 102, 109, 125, 7, 127, 111 };
+        float d = h * .095f, w = h * .53f;
+        Box(x - h * .19f, y - 1, z - h * .15f, h * 1.52f, 7, h * 1.3f, navy);
+        Box(x - h * .19f, y + 6, z - h * .15f, h * .065f, 1, h * 1.3f, yellow);
+        for (int i = 0; i < 2; i++)
         {
-            int n = (int)(h / t); for (int i = 0; i < n; i++) Box(x - t + j * (w + t), 0, z + i * h / n, t, 27, h / n - .9f, limestone * R(.86f, 1.03f), 1);
-            if (large) Box(x - t - 8 + j * (w + t), 0, h - 10, t + 16, 36, 13, limestone);
-        }
-        Box(x, 0, z, w, 3, h, iron);
-        if (!large) return;
-        for (int i = 0; i < 20; i++)
-        {
-            float u = (i + .5f) * w / 20 - r;
-            Box(x + i * w / 20, 2, z, w / 20 - 1, 5, h + Sqrt(r * r - u * u) - 2, paint * R(.84f, 1.13f), 2);
-        }
-        for (int j = 0; j < 2; j++)
-        {
-            float e = x + j * r;
-            Box(e + 2, 6, z, r * .06f, 5, h + .14f * r, paint * .8f, 2); Box(e + r - 11, 6, z, 9, 6, h + .15f * r, paint, 2);
-            foreach (float zz in new[] { .17f, .64f, 1.03f })
+            int m = mask[i == 0 ? number / 10 : number % 10]; float u = x + i * .65f * h;
+            for (int j = 0; j < 7; j++)
             {
-                Box(e + 3, 9, z + h * zz, r - 6, 6, 10, iron * .82f);
-                for (int n = 1; n <= 6; n++) Rod(P(e + r * n / 7, 15, z + h * zz + 5), P(e + r * n / 7, 19, z + h * zz + 5), 2.7f, timber);
-            }
-            float cx = k + (j == 0 ? -16 : 16);
-            Box(cx - 7, 11, z + h * .47f, 14, 4, 29, iron);
-            for (int m = 0; m < 12; m++)
-            {
-                float a = PI * m / 6, b = a + PI / 6;
-                Rod(P(cx + 8 * Cos(a), 19, z + h * .5f + 9 * Sin(a)), P(cx + 8 * Cos(b), 19, z + h * .5f + 9 * Sin(b)), 2, C(0xb18958));
+                if ((m & (1 << j)) == 0) continue;
+                if (j == 0 || j == 3 || j == 6) Box(u + d / 2, y + 6, z + (j == 0 ? h - d : j == 3 ? 0 : (h - d) / 2), w - d, 1, d, white);
+                else Box(u + (j < 3 ? w - d : 0), y + 6, z + (j == 1 || j == 5 ? h / 2 : d / 2), d, 1, h / 2 - d / 2, white);
             }
         }
     }
-    static void Window(float x, float z, float w, float h, bool shutters, bool bars = false)
+    static void Bumper(float x, float y, float z, float width)
     {
-        Box(x - 7, 0, z - 8, w + 14, 8, h + 16, limestone, 1);
-        Box(x, 7, z, w, 3, h, C(0x303e44)); Box(x - 11, 0, z - 12, w + 22, 23, 9, limestone);
-        Box(x - 8, 7, z + h, w + 16, 15, 7, white * .94f);
-        var p = Pick(0x537e8e, 0x43677a, 0x8fa3a1);
-        if (shutters)
-        {
-            for (int s = 0; s < 2; s++)
-            {
-                float x0 = x + (s == 0 ? -.43f : 1) * w;
-                Box(x0, 8, z, w * .43f, 7, h, p * .75f, 2);
-                for (float l = 6; l < h - 6; l += 7) Box(x0 + 3, 14, z + l, w * .43f - 6, 3, 5, p, 2);
-            }
-        }
-        Box(x + w * .48f, 9, z, 4, 4, h, p); Box(x, 9, z + h * .65f, w, 5, 4, p);
-        if (bars) for (int i = 0; i < 6; i++) Box(x + w * (i + .5f) / 6, 12, z, 2, 4, h, iron);
+        Box(x, y - 3, z, width, 8, 22, yellow);
+        for (float t = 4; t < width - 20; t += 27) Quad(P(x + t, y + 6, z), P(x + t + 12, y + 6, z), P(x + t + 23, y + 6, z + 22), P(x + t + 11, y + 6, z + 22), dark);
     }
-    static void Aircon(float x, float z)
+    static void Dock(float x, float w, float h, bool open = false)
     {
-        Box(x, 0, z, 85, 35, 56, C(0xBEB7A3));
-        Box(x + 3, 34, z + 4, 45, 3, 48, iron);
-        for (int j = 0; j < 12; j++) Box(x + 3, 37, z + 5 + j * 4, 45, 2, 2, C(0x999589));
-        Box(x + 55, 36, z + 34, 22, 2, 8, blue);
-        Rod(P(x + 76, 4, z), P(x + 76, 4, z - 78), 2.4f, iron);
-    }
-    static void Balcony(float x, float z, float w)
-    {
-        Box(x, 0, z, w, 59, 15, limestone, 1); Box(x, 48, z + 76, w, 6, 5, blue); Box(x, 51, z + 29, w, 3, 3, blue);
-        for (float i = 4; i < w; i += 10) Box(x + i, 49, z + 14, 3, 4, 64, blue);
-        for (float i = 0; i < w; i += w - 5) Box(x + i, 0, z + 76, 5, 54, 5, blue);
-    }
-    static void Roof(float w, float h, bool signal)
-    {
-        Box(-8, -105, h - 12, w + 16, 119, 12, limestone, 1);
-        Box(4, -36, h, w - 8, 24, 25, sand, 1);
-        Box(-1, -40, h + 25, w + 2, 34, 6, limestone, 1);
-        if (signal)
+        Box(x - 13, 2, 0, w + 26, 18, h + 13, navy);
+        Box(x, 20, 0, w, 6, h, dark);
+        for (float k = open ? h * .43f : 4; k < h; k += 12)
         {
-            float k = R(.16f, .8f) * w, hh = R(131, 260);
-            Rod(P(k, -58, h), P(k, -58, h + hh), 2, iron);
-            foreach (float y in new[] { hh * .8f, hh - 15 })
-            {
-                Rod(P(k - 45, -58, h + y), P(k + 45, -58, h + y), 1.6f, iron);
-                for (int i = -3; i <= 3; i++) Rod(P(k + i * 13, -68, h + y - 5), P(k + i * 13, -48, h + y + 5), 1.5f, iron);
-            }
+            Box(x + 7, 25, k, w - 14, 4, 11, enamel * .9f, Panel);
+            Box(x + 7, 29, k + 10, w - 14, 2, 1.4f, enamel * 1.24f);
         }
-        if (Chance(.75f))
+        foreach (float t in new[] { x - 4, x + w + 4 })
         {
-            var p = P(w * .23f, -95, h + 68);
-            Rod(p - ez * 68, p, 4, iron); Rod(p, p + ey * 10 + ez * 5, 40, white * .85f, 26, 38);
-            Rod(p, p + ey * 38 + ex * 14, 1.5f, iron);
+            Box(t - 5, 18, 0, 10, 22, h, chrome, Steel);
+            Rod(P(t, 62, 0), P(t, 62, 84), 7, yellow);
+            Rod(P(t, 62, 52), P(t, 62, 65), 7.5f, dark);
         }
-        else
+        if (open)
         {
-            var k = P(w * .7f, -100, h);
-            Rod(k, k + ez * 122, 52, C(0xa99b7e), 18);
-            foreach (float d in new[] { 15, 42, 89, 117 }) Rod(k + d * ez, k + (d + 5) * ez, 54, iron, 18);
+            for (int j = 0; j < 4; j++) Box(x + 16 + j * w / 4, 30, h * .34f, w * .13f, 3, 3, white);
+            Bumper(x, 28, h * .43f, w);
         }
-    }
-    static void Mark(float x, float z, float size, bool rev = false)
-    {
-        var ink = C(0xa6452d); float u = rev ? -size : size;
-        V M(float a, float b) => P(x + u * a, 6, z + size * b);
-        void stroke(float a, float b, float c, float d) => Rod(M(a, b), M(c, d), size * .047f, ink, 5);
-        stroke(0, 0, 0, .62f); stroke(.29f, 0, .29f, .62f); stroke(0, 0, .29f, 0); stroke(0, .62f, .29f, .62f); stroke(.55f, 0, .55f, .62f);
-        stroke(-.04f, -.24f, .68f, -.24f); stroke(.68f, -.24f, .5f, -.09f); stroke(.68f, -.24f, .5f, -.39f);
+        Box(x - 32, 0, h + 24, w + 64, 89, 10, zinc, Steel);
+        Box(x - 33, 86, h + 23, w + 66, 6, 14, navy);
+        Box(x + w * .32f, 69, h + 18, w * .36f, 11, 5, white);
+        Box(x - 35, 8, 45, 17, 9, 28, red);
     }
 }

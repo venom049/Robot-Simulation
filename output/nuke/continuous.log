@@ -1,0 +1,159 @@
+PALLET_TEST_ENV: default MATLAB path; no third-party startup.
+1.34751 pointer mouse CANVAS SceneView html=false
+2.03634 begin initial [[7058214.741666666,"running","matrix(1, 0, 0, 1, -492.321, -267)"],[3332173.0749999993,"running","matrix(1, 0, 0, 1, -80.0749, -267)"],[1515388.8008064511,"running","matrix(1, 0, 0, 1, -60.6949, -267)"],[877013.1912790696,"running","matrix(1, 0, 0, 1, -51.0588, -267)"]]
+14.1443 report {"ms":12660.5,"fps":237.74732435527824,"p95":4.300000000000182,"max":62.5,"count":3010,"after":"[[7070877.843666667,\"running\",\"matrix(1, 0, 0, 1, -488.095, -267)\"],[3344836.176999999,\"running\",\"matrix(1, 0, 0, 1, -69.5561, -267)\"],[1528051.902806451,\"running\",\"matrix(1, 0, 0, 1, -37.4032, -267)\"],[889676.2932790696,\"running\",\"matrix(1, 0, 0, 1, -10.674, -267)\"]]"}
+16.2818 scan [[7071023.643666667,"paused","matrix(1, 0, 0, 1, -488.046, -267)"],[3344981.976999999,"paused","matrix(1, 0, 0, 1, -69.435, -267)"],[1528197.7028064511,"paused","matrix(1, 0, 0, 1, -37.135, -267)"],[889822.0932790695,"paused","matrix(1, 0, 0, 1, -10.209, -267)"]]
+21.5116 scan [[7078299.665666669,"running","matrix(1, 0, 0, 1, -485.618, -267)"],[3352257.9989999994,"running","matrix(1, 0, 0, 1, -63.391, -267)"],[1535473.724806452,"running","matrix(1, 0, 0, 1, -23.752, -267)"],[4074.859465116415,"running","matrix(1, 0, 0, 1, -2835, -267)"]]
+23.6532 scan [[7080458.241666668,"running","matrix(1, 0, 0, 1, -385.012, -212)"],[3354416.5749999997,"running","matrix(1, 0, 0, 1, -48.9092, -212)"],[1537632.3008064518,"running","matrix(1, 0, 0, 1, -15.7068, -212)"],[6233.435465116415,"running","matrix(1, 0, 0, 1, -2245.55, -212)"]]
+          15          45        1326         658           9          39         737         424
+
+25.79 scan [[7082583.199666669,"running","matrix(1, 0, 0, 1, -484.188, -267)"],[3356541.533,"running","matrix(1, 0, 0, 1, -59.8328, -267)"],[1539757.2588064517,"running","matrix(1, 0, 0, 1, -15.8732, -267)"],[8358.393465116415,"running","matrix(1, 0, 0, 1, -2821.34, -267)"]]
+          15          45        1366         768           9          39         773         534
+
+28.2359 scan [[7084720.801666669,"running","matrix(1, 0, 0, 1, -572.202, -316)"],[3358679.135,"running","matrix(1, 0, 0, 1, -68.7119, -316)"],[1541894.8608064519,"running","matrix(1, 0, 0, 1, -14.1329, -316)"],[10495.995465116415,"running","matrix(1, 0, 0, 1, -3331.05, -316)"]]
+          15          45        1600         900           9          39         937         632
+
+30.3651 scan [[7087166.795666668,"running","matrix(1, 0, 0, 1, -704.402, -389.661)"],[3361125.1289999997,"running","matrix(1, 0, 0, 1, -81.7648, -389.661)"],[1544340.8548064518,"running","matrix(1, 0, 0, 1, -10.8616, -389.661)"],[12941.989465116414,"running","matrix(1, 0, 0, 1, -4096.2, -389.661)"]]
+          15          45        1709        1047           9          39        1004         779
+
+32.4902 scan [[7089287.559666668,"running","matrix(1, 0, 0, 1, -703.369, -389.661)"],[3363245.8929999997,"running","matrix(1, 0, 0, 1, -79.1938, -389.661)"],[1546461.6188064518,"running","matrix(1, 0, 0, 1, -5.16869, -389.661)"],[15062.753465116415,"running","matrix(1, 0, 0, 1, -4086.33, -389.661)"]]
+          15          45        2560        1440           9          39        1004         779
+
+34.7361 scan [[7091425.343666668,"running","matrix(1, 0, 0, 1, -481.237, -267)"],[3365383.6769999997,"running","matrix(1, 0, 0, 1, -52.488, -267)"],[1548599.4028064518,"running","matrix(1, 0, 0, 1, -2847.61, -267)"],[17200.53746511642,"running","matrix(1, 0, 0, 1, -2793.14, -267)"]]
+          15          45        1366         768           9          39         773         534
+
+35.8539 pointer mouse CANVAS SceneView html=false
+43.662 scan [[7100471.311666668,"running","matrix(1, 0, 0, 1, -478.218, -267)"],[3374429.6449999996,"running","matrix(1, 0, 0, 1, -44.9738, -267)"],[1557645.370806452,"running","matrix(1, 0, 0, 1, -2830.97, -267)"],[26246.505465116414,"running","matrix(1, 0, 0, 1, -2764.3, -267)"]]
+Robotics, Vision & Control: (c) Peter Corke 1992-2011 http://www.petercorke.com
+- Robotics Toolbox for Matlab (release 9.10)
+ - pHRIWARE (release 1.1): pHRIWARE is Copyrighted by Bryan Moutrie (2013-2026) (c)
+Run rtbdemo to explore the toolbox
+- Machine Vision Toolbox for Matlab (release 3.4)
+toolbox
+52.0803 begin initial [[7108634.243666668,"running","matrix(1, 0, 0, 1, -475.493, -267)"],[3382592.5769999996,"running","matrix(1, 0, 0, 1, -38.1931, -267)"],[1565808.302806452,"running","matrix(1, 0, 0, 1, -2815.96, -267)"],[34409.43746511642,"running","matrix(1, 0, 0, 1, -2738.26, -267)"]]
+112.427 report {"ms":60122.60000000009,"fps":238.16335288227685,"p95":4.30000000000291,"max":37.5,"count":14319,"after":"[[7168740.677666668,\"running\",\"matrix(1, 0, 0, 1, -455.433, -267)\"],[3442699.0109999995,\"running\",\"matrix(1, 0, 0, 1, -2836.26, -267)\"],[1625914.7368064518,\"running\",\"matrix(1, 0, 0, 1, -2705.4, -267)\"],[94515.87146511642,\"running\",\"matrix(1, 0, 0, 1, -2546.57, -267)\"]]"}
+112.782 begin initial [[7169482.343666668,"running","matrix(1, 0, 0, 1, -455.185, -267)"],[3443440.6769999997,"running","matrix(1, 0, 0, 1, -2835.65, -267)"],[1626656.4028064518,"running","matrix(1, 0, 0, 1, -2704.04, -267)"],[95257.53746511642,"running","matrix(1, 0, 0, 1, -2544.21, -267)"]]
+125.193 report {"ms":12388.600000000093,"fps":101.94856561677595,"p95":33.30000000000291,"max":100,"count":1263,"after":"[[7181836.977666668,\"running\",\"matrix(1, 0, 0, 1, -451.062, -267)\"],[3455795.3109999998,\"running\",\"matrix(1, 0, 0, 1, -2825.39, -267)\"],[1639011.0368064519,\"running\",\"matrix(1, 0, 0, 1, -2681.31, -267)\"],[107612.17146511641,\"running\",\"matrix(1, 0, 0, 1, -2504.81, -267)\"]]"}
+125.401 scan [[7182149.477666668,"running","matrix(1, 0, 0, 1, -450.958, -267)"],[3456107.8109999998,"running","matrix(1, 0, 0, 1, -2825.13, -267)"],[1639323.5368064519,"running","matrix(1, 0, 0, 1, -2680.74, -267)"],[107924.67146511641,"running","matrix(1, 0, 0, 1, -2503.81, -267)"]]
+127.505 scan [[7184303.591666668,"running","matrix(1, 0, 0, 1, -450.239, -267)"],[3458261.925,"running","matrix(1, 0, 0, 1, -2823.34, -267)"],[1641477.6508064517,"running","matrix(1, 0, 0, 1, -2676.78, -267)"],[110078.78546511642,"running","matrix(1, 0, 0, 1, -2496.94, -267)"]]
+127.72 scan [[7184516.343666668,"running","matrix(1, 0, 0, 1, -450.168, -267)"],[3458474.6769999997,"running","matrix(1, 0, 0, 1, -2823.16, -267)"],[1641690.4028064518,"running","matrix(1, 0, 0, 1, -2676.38, -267)"],[110291.53746511642,"running","matrix(1, 0, 0, 1, -2496.26, -267)"]]
+127.936 scan [[7184733.077666667,"running","matrix(1, 0, 0, 1, -450.095, -267)"],[3458691.411,"running","matrix(1, 0, 0, 1, -2822.98, -267)"],[1641907.1368064517,"running","matrix(1, 0, 0, 1, -2675.99, -267)"],[110508.27146511643,"running","matrix(1, 0, 0, 1, -2495.57, -267)"]]
+130.038 scan [[7186845.393666668,"running","matrix(1, 0, 0, 1, -449.39, -267)"],[3460803.7269999995,"running","matrix(1, 0, 0, 1, -2821.23, -267)"],[1644019.4528064516,"running","matrix(1, 0, 0, 1, -2672.1, -267)"],[112620.58746511642,"running","matrix(1, 0, 0, 1, -2488.83, -267)"]]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+[警告: Initial joint angles results in near-singular configuration, this may slow convergence]
+[> 位置：rtb9.ikine (第 139 行)
+位置: pallet.toolboxIK (第 14 行)
+位置: pallet.ik (第 14 行)
+位置: pallet.verifyToolbox (第 16 行)
+位置: palletizer_gui/onVerify (第 314 行)
+位置: nuke_long>@(b)feval(b.ButtonPushedFcn,b,[]) (第 7 行)
+位置: nuke_long (第 32 行)]
+148.172 begin initial [[7204909.693666667,"running","matrix(1, 0, 0, 1, -443.361, -267)"],[50296.5984285711,"running","matrix(1, 0, 0, 1, -2806.22, -267)"],[113696.65603225792,"running","matrix(1, 0, 0, 1, -2638.87, -267)"],[130684.88746511607,"running","matrix(1, 0, 0, 1, -2431.22, -267)"]]
+180.102 report {"ms":31918.899999999907,"fps":239.1999724301283,"p95":4.300000000017462,"max":58.39999999999418,"count":7635,"after":"[[7236823.427666666,\"running\",\"matrix(1, 0, 0, 1, -432.71, -267)\"],[82210.33242857111,\"running\",\"matrix(1, 0, 0, 1, -2779.71, -267)\"],[145610.3900322579,\"running\",\"matrix(1, 0, 0, 1, -2580.17, -267)\"],[162598.62146511607,\"running\",\"matrix(1, 0, 0, 1, -2329.45, -267)\"]]"}
+180.203 seam [[2848,-0.00100125,-2848,0.00100125],[2848,-0.002492,-2848,0.002492],[2848,-0.005518,-2847.99,0.015518000000218279],[2848,-0.0095675,-2847.99,0.01956750000021828]]
+  180.2056
+
+LONG CHECK PASSED

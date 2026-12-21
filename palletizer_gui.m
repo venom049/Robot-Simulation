@@ -11,12 +11,12 @@ c=pallet.theme(); icons=fullfile(root,'assets','ui');
 screen=get(groot,'ScreenSize'); wh=min([1920 1080],floor(screen(3:4)-[40 110]));
 fig=uifigure('Name','PALLET / 六轴智能码垛仿真','Visible','off','Color',c.chalk, ...
     'Position',[20 62 wh],'Theme','light','AutoResizeChildren','off');
-frame=gridBox(fig,{64,'1x',94},{'1x'},c.sand,0,0);
+frame=gridBox(fig,{64,'1x',94},{'1x'},c.steel,0,0);
 header=gridBox(frame,{'1x'},{46,306,'1x',310},c.ink,[18 6 16 6],12);
 uiimage(header,'ImageSource',icon('arm'));
 brand=gridBox(header,{31,17},{'1x'},c.ink,0,0);
 label(brand,'智能码垛机器人仿真系统',23,c.paper,c.font,'left','bold');
-label(brand,'R O B O T   P A L L E T I Z I N G   S I M U L A T O R',12,c.sand,c.display);
+label(brand,'R O B O T   P A L L E T I Z I N G   S I M U L A T O R',12,c.safety,c.display);
 modelLabel=label(header,'ABB IRB 1600-10/1.45     /     六自由度     /     三层货架',16,c.chalk,c.font,'center','bold');
 modeBar=gridBox(header,{'1x'},{94,'1x'},c.ink,[0 7 0 7],2);
 modeNames={'自编程序','机器人工具箱 / RVC1 RTB9'};
@@ -29,11 +29,11 @@ for iRow=1:2
 end
 updateModeLabel();
 
-body=gridBox(frame,{'1x'},{310,'1x',330},c.sand,[12 12 12 12],12);
+body=gridBox(frame,{'1x'},{310,'1x',330},c.steel,[12 12 12 12],12);
 left=gridBox(body,{42,'1x',56},{'1x'},c.rail,0,0);
 selectors=gridBox(left,{'1x'},{'1x','1x'},c.rail,0,1);
-controlButtons(1)=button(selectors,'码垛任务',@(~,~)controlPage(1),c.ink,c.paper);
-controlButtons(2)=button(selectors,'手动关节',@(~,~)controlPage(2),c.sand,c.ink);
+controlButtons(1)=button(selectors,'码垛任务',@(~,~)controlPage(1),c.blue,c.paper);
+controlButtons(2)=button(selectors,'手动关节',@(~,~)controlPage(2),c.steel,c.ink);
 controlButtons(2).Tag='jointControl';
 controls=gridBox(left,{36,22,'1x','1x','1x',22,'1x','1x','1x',22,'1x','1x',42}, ...
     {'1x','1x',32},c.rail,[16 12 12 10],8);
@@ -97,7 +97,7 @@ for iRow=1:3
     span(label(key,'■',16,swatches(iRow,:),c.font),1,2*iRow);
     span(label(key,keyNames{iRow},13,c.ink,c.font),1,2*iRow+1);
 end
-span(label(key,'━━',14,c.blue,c.font),1,8); span(label(key,'末端轨迹',13,c.ink,c.font),1,9);
+span(label(key,'━━',14,c.trace,c.font),1,8); span(label(key,'末端轨迹',13,c.ink,c.font),1,9);
 backdrop=pallet.panorama(vgrid,root);
 cgrid=gridBox(pages(2),{'1x','1x'},{'1x','1x'},c.paper,8,8); cmpAxes=gobjects(4,1);
 for iRow=1:4, cmpAxes(iRow)=uiaxes(cgrid); end
@@ -135,7 +135,7 @@ section(right,'05','关节状态','JOINT STATE',c.chalk);
 jointGrid=gridBox(right,[{26},repmat({'1x'},1,6)],{26,'1x','1x','1x',78},c.chalk,0,0);
 cols={'轴','角度 °','°/s','°/s²','限位 °'};
 for iRow=1:5
-    col=label(jointGrid,cols{iRow},12,c.paper,c.font,'center','bold'); col.BackgroundColor=c.slate;
+    col=label(jointGrid,cols{iRow},12,c.paper,c.font,'center','bold'); col.BackgroundColor=c.ink;
 end
 jointData=gobjects(6,3);
 for iRow=1:6
@@ -150,7 +150,7 @@ for iRow=1:6
 end
 section(right,'06','任务状态','TASK STATUS',c.chalk);
 task=gridBox(right,{'1x',24},{'1x','1x'},c.chalk,0,2);
-countLabel=label(task,'',26,c.teal,c.mono,'left','bold');
+countLabel=label(task,'',26,c.blue,c.mono,'left','bold');
 heldLabel=label(task,'',14,c.ink,c.font,'right','bold');
 label(task,'已码放 / 总数',12,c.muted,c.font);
 phaseLabel=label(task,'',13,c.ink,c.font,'right');
@@ -167,7 +167,7 @@ track=gridBox(transport,{'1x',3},{'1x'},c.ink,[12 0 12 0],0);
 timeline=uislider(track,'Limits',[0 1],'Value',0,'Enable','off','ValueChangedFcn',@onSeek, ...
     'MajorTicks',[],'MinorTicks',[],'FontColor',c.chalk);
 progress=gridBox(track,{3},{0,'1x'},c.slate,0,0);
-uilabel(progress,'Text','','BackgroundColor',[.36 .66 .79]);
+uilabel(progress,'Text','','BackgroundColor',c.track);
 timeLabel=label(transport,'',16,c.paper,c.mono,'center','bold');
 exportButton=button(transport,'导出数据与图片',@onExport,c.slate,c.paper,'export');
 set([playButton pauseButton exportButton],'Enable','off');
@@ -194,8 +194,9 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
     end
     function bar=section(parent,num,str,en,bg)
         bar=gridBox(parent,{'1x',1},{26,'1x','fit'},bg,0,4);
-        label(bar,num,16,c.blue*.9,c.mono,'left','bold');
-        label(bar,str,16,c.ink,c.font,'left','bold');
+        tag=label(bar,num,15,c.ink,c.mono,'center','bold');
+        tag.BackgroundColor=c.safety;
+        label(bar,[' ' str],16,c.ink,c.font,'left','bold');
         label(bar,en,12,c.muted,c.display,'right');
         span(uilabel(bar,'Text','','BackgroundColor',c.muted),2,[1 3]);
     end
@@ -263,20 +264,22 @@ app=struct('Figure',fig,'PlanButton',planButton,'PlayButton',playButton,'PauseBu
         set(pageButtons,'BackgroundColor',c.chalk,'FontColor',c.ink);
         set(underlines,'BackgroundColor',c.line);
         pageButtons(n).BackgroundColor=c.blue; pageButtons(n).FontColor=c.paper;
-        underlines(n).BackgroundColor=c.blue;
+        underlines(n).BackgroundColor=c.safety;
     end
     function controlPage(n)
         controls.Visible=(n==1); jgrid.Visible=(n==2);
-        set(controlButtons,'BackgroundColor',c.sand,'FontColor',c.ink);
-        controlButtons(n).BackgroundColor=c.ink; controlButtons(n).FontColor=c.paper;
+        set(controlButtons,'BackgroundColor',c.steel,'FontColor',c.ink);
+        controlButtons(n).BackgroundColor=c.blue; controlButtons(n).FontColor=c.paper;
     end
     function selectMode(n)
         if busy||strcmp(backend,backendDrop.ItemsData{n}), return; end
         backendDrop.Value=backendDrop.ItemsData{n}; onBackend([],[]);
     end
     function updateModeLabel()
-        set(modeButtons,'BackgroundColor',c.slate);
-        modeButtons(strcmp(backend,backendDrop.ItemsData)).BackgroundColor=c.blue;
+        set(modeButtons,'BackgroundColor',c.slate,'Icon','');
+        active=modeButtons(strcmp(backend,backendDrop.ItemsData));
+        active.BackgroundColor=c.blue;
+        active.Icon=icon('selected');
     end
     function result=homePose()
         pose=eye(4); pose(1:3,1:3)=sc.R; pose(1:3,4)=sc.home';

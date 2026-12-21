@@ -18,17 +18,17 @@ start_toolbox_palletizer
 
 回归测试覆盖 6/8/12 箱布局、三层取货、运动学对照和 GUI。工具箱结果位于 `output/toolbox/`，原自编结果位于 `output/simulation/`。
 
-[工具箱演示视频](output/toolbox/palletizer_demo.mp4) · [两个版本完整项目包](output/ABB_IRB1600_自编与工具箱.zip) · [工具箱验证说明](docs/工具箱建模与验证.md)
+[Nuke 双模式项目包](output/ABB_IRB1600_自编与工具箱.zip) · [六箱任务实录](output/nuke/console.mp4) · [工具箱验证说明](docs/工具箱建模与验证.md)
 
-![三层货架码垛任务，机械臂正在搬运第 4 箱](output/panorama/motion.png)
+![Nuke 风格工业园区，ABB 机械臂正在搬运第 4 箱](output/nuke/motion.png)
 
-[动态全景实机录屏](output/panorama/console.mp4) · [原界面](output/simulation/gui_motion.png) · [工具箱模式完成状态](output/panorama/toolbox.png) · [四层背景与测试记录](docs/动态全景.md)
+[待机视差](output/nuke/idle.mp4) · [手动关节](output/nuke/manual.png) · [工具箱完成状态](output/nuke/toolbox.png) · [Nuke 工业全景与实机测试](docs/Nuke工业全景.md)
 
 三维仿真打开后自动从本地加载全景。暂停或复位只影响机器人。查看曲线、工作空间或工具箱对照时背景停止绘制，回到三维仿真时按已过时间接续。背景资源缺失时仍可在原浅色底上操作机器人。
 
-[演示视频](output/simulation/palletizer_demo.mp4) · [完整项目包](output/ABB_IRB1600_三层货架_自编程序.zip) · [验证记录](docs/ABB改进验证.md)
+早期课程成果包括[自编演示](output/simulation/palletizer_demo.mp4)、[工具箱演示](output/toolbox/palletizer_demo.mp4)、[自编项目包](output/ABB_IRB1600_三层货架_自编程序.zip)和[模型验证记录](docs/ABB改进验证.md)。
 
-[工具箱对照页](output/toolbox/gui_verification.png) · [三种 PTP 插补](output/simulation/trajectory_comparison.png) · [六关节曲线](output/simulation/joint_profiles.png)
+[工具箱对照页](output/nuke/verification.png) · [三种 PTP 插补](output/nuke/ptp.png) · [六关节曲线](output/nuke/joints.png) · [工作空间](output/nuke/workspace.png)
 
 ## 使用界面
 

@@ -4,7 +4,8 @@ bg=[];
 folder=fullfile(root,'assets','environment');
 files={'panorama.html','sky.png','ridge.png','town.png','court.png'};
 if ~all(isfile(fullfile(folder,files))), return; end
-bg=uihtml(grid,'Tag','PalletPanorama','DataChangedFcn',@ready);
+c=pallet.theme();
+bg=uihtml(grid,'Data',round(255*c.paper),'Tag','PalletPanorama','DataChangedFcn',@ready);
 bg.Layout.Row=1; bg.Layout.Column=1;
 bg.HTMLSource=fullfile(folder,files{1});
 end
